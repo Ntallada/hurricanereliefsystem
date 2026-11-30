@@ -1,92 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controllers.CreateAccountController"
-      prefWidth="310"
-      prefHeight="875"
-      spacing="10"
-      stylesheets="@CreateAccount.css"
-      styleClass="page">
+<VBox prefHeight="875.0" prefWidth="310.0" spacing="10.0" styleClass="page" stylesheets="@CreateAccount.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.CreateAccountController">
+   <children>
+      <HBox alignment="CENTER" styleClass="header">
+         <children>
+            <Label styleClass="brand" text="GPP Relief" />
+         </children>
+      </HBox>
+      <VBox spacing="10.0" styleClass="content">
+         <children>
+            <Label styleClass="step" text="STEP 1 OF 3 · ACCOUNT" />
+            <Label styleClass="title" text="Become a volunteer" />
+            <Label styleClass="subtitle" text="A little of your time. A lot of relief." />
+            <ProgressBar maxWidth="1.7976931348623157E308" progress="0.33" />
 
-    <!-- Header -->
-    <HBox alignment="CENTER" styleClass="header">
-       <Label text="GPP Relief" styleClass="brand"/>
-    </HBox>
+            <Label text="Full name" />
+            <TextField fx:id="fullNameField" promptText="Your full name" />
 
-    <!-- Account Form -->
-    <VBox spacing="10" styleClass="content">
-        <Label text="STEP 1 OF 3 · ACCOUNT" styleClass="step"/>
+            <Label text="Email address" />
+            <TextField fx:id="emailField" promptText="you@example.com" />
 
-        <Label text="Become a volunteer" styleClass="title"/>
+            <Label text="Mobile number" />
+            <TextField fx:id="phoneField" promptText="(803) 555-0123" />
 
-        <Label text="A little of your time. A lot of relief."
-              styleClass="subtitle"/>
+            <Label text="Home ZIP code" />
+            <TextField fx:id="zipField" promptText="29201" />
 
-        <ProgressBar progress="0.33" maxWidth="Infinity"/>
+            <Label text="Password" />
+            <PasswordField fx:id="passwordField" promptText="Create a password" />
 
-        <!-- Full Name -->
-        <Label text="Full name"/>
-        <TextField fx:id="fullNameField"
-              promptText="Your full name"/>
+            <Label styleClass="subtitle" text="Use 8+ characters, a number and a symbol." wrapText="true" />
 
-        <!-- Email -->
-        <Label text="Email address"/>
-        <TextField fx:id="emailField"
-              promptText="you@example.com"/>
+            <Label text="Confirm password" />
+            <PasswordField fx:id="confirmPasswordField" promptText="Re-enter your password" />
 
-        <!-- Mobile Number -->
-        <Label text="Mobile number"/>
-        <TextField fx:id="phoneField"
-              promptText="(803) 555-0123"/>
+            <CheckBox fx:id="ageCheckBox" mnemonicParsing="false" text="I am at least 18 years old." />
+            <CheckBox fx:id="termsCheckBox" mnemonicParsing="false" text="I agree to the Terms and Privacy Policy." wrapText="true" />
 
-        <!-- ZIP Code -->
-        <Label text="Home ZIP code"/>
-        <TextField fx:id="zipField"
-              promptText="29201"/>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#createAccount" text="Create account &amp; continue →" />
 
-        <!-- Password -->
-        <Label text="Password"/>
-        <PasswordField fx:id="passwordField"
-              promptText="Create a password"/>
-
-        <Label text="Use 8+ characters, a number and a symbol."
-              styleClass="subtitle"
-              wrapText="true"/>
-
-        <!-- Confirm Password -->
-        <Label text="Confirm password"/>
-        <PasswordField fx:id="confirmPasswordField"
-              promptText="Re-enter your password"/>
-
-        <!-- Requirements -->
-        <CheckBox fx:id="ageCheckBox"
-              text="I am at least 18 years old."/>
-
-        <CheckBox fx:id="termsCheckBox"
-              text="I agree to the Terms and Privacy Policy."
-              wrapText="true"/>
-
-        <!-- Submit Button -->
-        <Button text="Create account &amp; continue →"
-              onAction="#createAccount"
-              maxWidth="Infinity"/>
-
-        <!-- Confirmation or Error Message -->
-        <Label fx:id="messageLabel" wrapText="true"/>
-
-        <Label text="Next: photo ID verification and vehicle details."
-              styleClass="subtitle"
-              wrapText="true"/>
-    </VBox>
-
-    <Region VBox.vgrow="ALWAYS"/>
-
-    <!-- Footer -->
-    <VBox alignment="CENTER" styleClass="footer">
-       <Hyperlink text="Already have an account? Log in"/>
-    </VBox>
-
+            <Label fx:id="messageLabel" wrapText="true" />
+            <Label styleClass="subtitle" text="Next: photo ID verification and vehicle details." wrapText="true" />
+         </children>
+      </VBox>
+      <Region VBox.vgrow="ALWAYS" />
+      <VBox alignment="CENTER" styleClass="footer">
+         <children>
+            <Hyperlink text="Already have an account? Log in" />
+         </children>
+      </VBox>
+   </children>
 </VBox>

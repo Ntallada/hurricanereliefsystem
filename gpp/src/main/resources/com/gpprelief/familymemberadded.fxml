@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="8.0" styleClass="header" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <Button mnemonicParsing="false" style="-fx-background-color: transparent;; -fx-text-fill: white;; -fx-font-size: 20px;; -fx-effect: null;; -fx-padding: 4 10 4 10;;" text="☰" />
+            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Label styleClass="brand" text="GPP Relief" />
+            <Region layoutX="78.0" layoutY="20.0" prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Button layoutX="30.0" layoutY="41.0" mnemonicParsing="false" style="-fx-background-color: transparent;; -fx-text-fill: white;; -fx-font-size: 20px;; -fx-effect: null;; -fx-padding: 4 10 4 10;;" text="👤" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F7FAFF;" BorderPane.alignment="CENTER">
+         <content>
+            <VBox alignment="TOP_CENTER">
+               <padding>
+                  <Insets bottom="30.0" left="20.0" right="20.0" top="24.0" />
+               </padding>
+               <children>
+                  <VBox maxWidth="520.0" spacing="14.0">
+                     <children>
+                        <VBox spacing="4.0">
+                           <children>
+                              <Label styleClass="back-link" text="YOUR HOUSEHOLD" />
+                              <Label styleClass="title" text="Family member added" />
+                              <Label styleClass="subtitle" text="Riley is now registered with your household." wrapText="true" />
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="100.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 16;">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-font-size: 14 px;" styleClass="back-link" text="✔  Registration complete" />
+                              <Label styleClass="title" text="Riley Perez" />
+                              <Label styleClass="field-label" text="Child · 8 years" />
+                              <Label styleClass="small-text" text="North District" />
+                              <Label styleClass="small-text" text="You can include Riley when requesting support for your household." wrapText="true" />
+                           </children>
+                        </VBox>
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="View family members" />
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: #075FC4; -fx-border-color: #C5D6E9; -fx-effect: null;;" text="Back to my account" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: white; -fx-padding: 8 0 8 0; -fx-border-color: #CD5D6E9 transparent transparent transparent;" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="small-text" text="🏠" />
+                  <Label styleClass="small-text" text="Home" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" layoutX="10.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="small-text" text="📄" />
+                  <Label styleClass="small-text" text="Requests" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" layoutX="980.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="small-text" text="🏠" />
+                  <Label styleClass="small-text" text="Shelters" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" layoutX="980.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="back-link" text="👤" />
+                  <Label styleClass="back-link" text="Account" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
