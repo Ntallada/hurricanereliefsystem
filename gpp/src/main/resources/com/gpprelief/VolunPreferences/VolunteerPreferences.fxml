@@ -1,167 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.gpprelief.VolunteerPreferencesController"
-      prefWidth="310"
-      prefHeight="920"
-      spacing="10"
-      stylesheets="@VolunteerPreferences.css"
-      styleClass="page">
+<VBox prefHeight="920.0" prefWidth="310.0" spacing="10.0" styleClass="page" stylesheets="@VolunteerPreferences.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerPreferencesController">
+   <fx:define>
+      <ToggleGroup fx:id="vehicleGroup" />
+   </fx:define>
+   <children>
+      <HBox alignment="CENTER" styleClass="header">
+         <children>
+            <Label styleClass="brand" text="GPP Relief" />
+         </children>
+      </HBox>
+      <VBox spacing="10.0" styleClass="content">
+         <children>
+            <Label styleClass="step" text="STEP 3 OF 3 · DETAILS" />
+            <Label styleClass="title" text="How can you help?" />
+            <Label styleClass="subtitle" text="Match with requests that fit you." />
+            <ProgressBar maxWidth="1.7976931348623157E308" progress="1.0" />
 
-    <HBox alignment="CENTER" styleClass="header">
-        <Label text="GPP Relief" styleClass="brand"/>
-    </HBox>
-
-    <VBox spacing="10" styleClass="content">
-        <Label text="STEP 3 OF 3 · DETAILS" styleClass="step"/>
-
-        <Label text="How can you help?" styleClass="title"/>
-
-        <Label text="Match with requests that fit you."
-            styleClass="subtitle"/>
-
-        <ProgressBar progress="1.0" maxWidth="Infinity"/>
-
-        <VBox spacing="5" styleClass="info-box">
-            <Label text="ID submitted · review pending"
-                styleClass="info-title"/>
-
-            <Label text="You can finish your profile while we review your ID. Accepting requests requires approval."
-                styleClass="subtitle"
-                wrapText="true"/>
-        </VBox>
-
-        <Label text="Vehicle type"/>
-
-        <fx:define>
-            <ToggleGroup fx:id="vehicleGroup"/>
-        </fx:define>
-
-        <HBox spacing="5">
-            <ToggleButton text="Car"
-                toggleGroup="$vehicleGroup"
-                maxWidth="Infinity"
-                HBox.hgrow="ALWAYS"/>
-
-            <ToggleButton text="SUV"
-                toggleGroup="$vehicleGroup"
-                maxWidth="Infinity"
-                HBox.hgrow="ALWAYS"/>
-
-            <ToggleButton text="Van"
-                toggleGroup="$vehicleGroup"
-                maxWidth="Infinity"
-                HBox.hgrow="ALWAYS"/>
-        </HBox>
-
-        <HBox spacing="5">
-            <ToggleButton text="Truck"
-                toggleGroup="$vehicleGroup"
-                maxWidth="Infinity"
-                HBox.hgrow="ALWAYS"/>
-
-            <ToggleButton text="Bicycle"
-                toggleGroup="$vehicleGroup"
-                maxWidth="Infinity"
-                HBox.hgrow="ALWAYS"/>
-
-            <ToggleButton text="No vehicle"
-                toggleGroup="$vehicleGroup"
-                maxWidth="Infinity"
-                HBox.hgrow="ALWAYS"/>
-        </HBox>
-
-        <HBox spacing="10">
-            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="Make / model"/>
-                <TextField fx:id="modelField"
-                    promptText="Toyota RAV4"
-                    prefWidth="125"/>
+            <VBox spacing="5.0" styleClass="info-box">
+               <children>
+                  <Label styleClass="info-title" text="ID submitted · review pending" />
+                  <Label styleClass="subtitle" text="You can finish your profile while we review your ID. Accepting requests requires approval." wrapText="true" />
+               </children>
             </VBox>
 
-            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="Color"/>
-                <TextField fx:id="colorField"
-                    promptText="Silver"
-                    prefWidth="125"/>
-            </VBox>
-        </HBox>
+            <Label text="Vehicle type" />
 
-        <HBox spacing="10">
-            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="Passenger seats"/>
-                <ComboBox fx:id="seatsBox"
-                    promptText="3 available"
-                    maxWidth="Infinity"/>
-            </VBox>
-
-            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="License plate"/>
-                <TextField fx:id="plateField"
-                    promptText="ABC 123"
-                    prefWidth="125"/>
-            </VBox>
-        </HBox>
-
-        <CheckBox fx:id="licenseCheckBox"
-            text="My license and vehicle insurance are valid."
-            wrapText="true"/>
-
-        <Label text="Ways I can help"/>
-
-        <VBox spacing="5" styleClass="info-box">
-            <HBox spacing="10">
-                <CheckBox fx:id="supplyCheckBox"
-                    text="Supply delivery"/>
-
-                <CheckBox fx:id="transportCheckBox"
-                    text="Transport"/>
+            <HBox spacing="5.0">
+               <children>
+                  <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Car" toggleGroup="$vehicleGroup" HBox.hgrow="ALWAYS" />
+                  <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="SUV" toggleGroup="$vehicleGroup" HBox.hgrow="ALWAYS" />
+                  <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Van" toggleGroup="$vehicleGroup" HBox.hgrow="ALWAYS" />
+               </children>
             </HBox>
 
-            <Label text="Other options: shelter support · pet assistance"
-                styleClass="subtitle"
-                wrapText="true"/>
-        </VBox>
+            <HBox spacing="5.0">
+               <children>
+                  <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Truck" toggleGroup="$vehicleGroup" HBox.hgrow="ALWAYS" />
+                  <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Bicycle" toggleGroup="$vehicleGroup" HBox.hgrow="ALWAYS" />
+                  <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="No vehicle" toggleGroup="$vehicleGroup" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
 
-        <HBox spacing="10">
-            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="Service ZIP"/>
-                <TextField fx:id="zipField"
-                    promptText="29201"
-                    prefWidth="125"/>
+            <HBox spacing="10.0">
+               <children>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Make / model" />
+                        <TextField fx:id="modelField" prefWidth="125.0" promptText="Toyota RAV4" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Color" />
+                        <TextField fx:id="colorField" prefWidth="125.0" promptText="Silver" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <HBox spacing="10.0">
+               <children>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Passenger seats" />
+                        <ComboBox fx:id="seatsBox" maxWidth="1.7976931348623157E308" promptText="3 available" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="License plate" />
+                        <TextField fx:id="plateField" prefWidth="125.0" promptText="ABC 123" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <CheckBox fx:id="licenseCheckBox" mnemonicParsing="false" text="My license and vehicle insurance are valid." wrapText="true" />
+
+            <Label text="Ways I can help" />
+
+            <VBox spacing="5.0" styleClass="info-box">
+               <children>
+                  <HBox spacing="10.0">
+                     <children>
+                        <CheckBox fx:id="supplyCheckBox" mnemonicParsing="false" text="Supply delivery" />
+                        <CheckBox fx:id="transportCheckBox" mnemonicParsing="false" text="Transport" />
+                     </children>
+                  </HBox>
+                  <Label styleClass="subtitle" text="Other options: shelter support · pet assistance" wrapText="true" />
+               </children>
             </VBox>
 
-            <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="Travel radius"/>
-                <ComboBox fx:id="radiusBox"
-                    promptText="10 miles"
-                    maxWidth="Infinity"/>
-            </VBox>
-        </HBox>
+            <HBox spacing="10.0">
+               <children>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Service ZIP" />
+                        <TextField fx:id="zipField" prefWidth="125.0" promptText="29201" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Travel radius" />
+                        <ComboBox fx:id="radiusBox" maxWidth="1.7976931348623157E308" promptText="10 miles" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
 
-        <Label text="Emergency contact · name and phone"/>
+            <Label text="Emergency contact · name and phone" />
+            <TextField fx:id="emergencyField" promptText="Jordan Lee · (803) 555-0148" />
 
-        <TextField fx:id="emergencyField"
-            promptText="Jordan Lee · (803) 555-0148"/>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#finishProfile" text="Finish volunteer profile →" />
 
-        <Button text="Finish volunteer profile →"
-            onAction="#finishProfile"
-            maxWidth="Infinity"/>
-
-        <Label fx:id="messageLabel" wrapText="true"/>
-
-        <Label text="You can update these details in your profile."
-            styleClass="subtitle"
-            wrapText="true"/>
-    </VBox>
-
-    <Region VBox.vgrow="ALWAYS"/>
-
-    <VBox alignment="CENTER" styleClass="footer">
-        <Hyperlink text="← Back to photo ID"/>
-    </VBox>
-
+            <Label fx:id="messageLabel" wrapText="true" />
+            <Label styleClass="subtitle" text="You can update these details in your profile." wrapText="true" />
+         </children>
+      </VBox>
+      <Region VBox.vgrow="ALWAYS" />
+      <VBox alignment="CENTER" styleClass="footer">
+         <children>
+            <Hyperlink onAction="#backToPhotoID" text="← Back to photo ID" />
+         </children>
+      </VBox>
+   </children>
 </VBox>
