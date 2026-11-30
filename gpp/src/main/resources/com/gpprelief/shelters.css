@@ -37,6 +37,15 @@
     -fx-font-size: 11px;
 }
 
+.back-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0B5ED7;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
 /* Search Input & Filter Button */
 .search-input {
     -fx-background-color: #EBF2FA;
@@ -55,6 +64,30 @@
     -fx-text-fill: #0F4C81;
     -fx-font-weight: bold;
     -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+}
+
+/* Filter Chips & Sort Pills */
+.chip-btn {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-border-color: #D9E2EC;
+    -fx-border-radius: 18;
+    -fx-text-fill: #334E68;
+    -fx-font-size: 12px;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.chip-btn-selected {
+    -fx-background-color: #E1EFFE;
+    -fx-background-radius: 18;
+    -fx-border-color: #0B5ED7;
+    -fx-border-radius: 18;
+    -fx-text-fill: #0B5ED7;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 7 14 7 14;
     -fx-cursor: hand;
 }
 
@@ -83,6 +116,7 @@
     -fx-text-fill: #102A43;
     -fx-font-weight: bold;
     -fx-font-size: 11px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.08), 4, 0, 0, 2);
 }
 
 .zoom-btn {
@@ -93,13 +127,20 @@
     -fx-cursor: hand;
 }
 
-/* Shelter Cards */
+/* Shelter Cards & Action Buttons */
 .shelter-card {
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 16;
     -fx-border-color: #D9E2EC;
     -fx-border-radius: 16;
     -fx-effect: dropshadow(three-pass-box, rgba(16, 42, 67, 0.05), 8, 0, 0, 2);
+}
+
+.notice-card {
+    -fx-background-color: #EBF3FC;
+    -fx-background-radius: 14;
+    -fx-border-color: #D0E2FF;
+    -fx-border-radius: 14;
 }
 
 .card-title {
@@ -121,7 +162,7 @@
     -fx-padding: 4 10 4 10;
 }
 
-.details-btn {
+.details-btn, .primary-btn {
     -fx-background-color: #084C9E;
     -fx-background-radius: 16;
     -fx-text-fill: #FFFFFF;
@@ -131,8 +172,20 @@
     -fx-cursor: hand;
 }
 
-.details-btn:hover {
+.details-btn:hover, .primary-btn:hover {
     -fx-background-color: #0F4C81;
+}
+
+.secondary-btn {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-border-color: #D9E2EC;
+    -fx-border-radius: 18;
+    -fx-text-fill: #102A43;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
 }
 
 /* Bottom Navigation Bar */

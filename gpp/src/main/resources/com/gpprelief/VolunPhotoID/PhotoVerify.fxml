@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gpprelief.PhotoVerificationController"
+      prefWidth="310"
+      prefHeight="875"
+      spacing="10"
+      stylesheets="@PhotoVerify.css"
+      styleClass="page">
+
+    <HBox alignment="CENTER" styleClass="header">
+        <Label text="GPP Relief" styleClass="brand"/>
+    </HBox>
+
+    <VBox spacing="12" styleClass="content">
+        <Label text="STEP 2 OF 3 · PHOTO ID"
+            styleClass="step"/>
+
+        <Label text="Verify your identity"
+            styleClass="title"/>
+
+        <Label text="Help keep our community safe."
+            styleClass="subtitle"/>
+
+        <ProgressBar progress="0.66" maxWidth="Infinity"/>
+
+        <VBox spacing="5" styleClass="info-box">
+
+            <Label text="Your ID stays private"
+                styleClass="info-title"/>
+
+            <Label text="Only authorized reviewers can access your ID. It is never shown on your public profile."
+                styleClass="subtitle"
+                wrapText="true"/>
+        </VBox>
+
+        <Label text="Government-issued photo ID"/>
+
+        <ComboBox fx:id="idType"
+            promptText="Select ID type"
+            maxWidth="Infinity"/>
+
+        <VBox spacing="5" styleClass="photo-card">
+            <Label text="Front of ID" styleClass="card-title"/>
+
+            <Label fx:id="frontStatus"
+                text="No photo uploaded"
+                styleClass="subtitle"/>
+
+            <Hyperlink text="Upload photo"
+                onAction="#uploadFront"/>
+        </VBox>
+
+        <VBox spacing="5" styleClass="photo-card">
+            <Label text="Back of ID" styleClass="card-title"/>
+
+            <Label fx:id="backStatus"
+                text="No photo uploaded"
+                styleClass="subtitle"/>
+
+            <Hyperlink text="Upload photo"
+                onAction="#uploadBack"/>
+        </VBox>
+
+        <VBox spacing="5" styleClass="photo-card">
+
+            <Label text="Selfie check" styleClass="card-title"/>
+
+            <Label fx:id="selfieStatus"
+                text="No selfie uploaded"
+                styleClass="subtitle"/>
+
+            <Hyperlink text="Upload selfie"
+                onAction="#uploadSelfie"/>
+        </VBox>
+
+        <VBox spacing="5" styleClass="success-box">
+            <Label text="Before you submit"
+                styleClass="success-title"/>
+
+            <Label text="Readable text, all corners visible and no glare. Identity approval is still required."
+                styleClass="subtitle"
+                wrapText="true"/>
+        </VBox>
+
+        <CheckBox fx:id="consentCheckBox"
+            text="I consent to an identity check for volunteering."
+            wrapText="true"/>
+
+        <Button text="Submit ID &amp; continue →"
+            onAction="#submitID"
+            maxWidth="Infinity"/>
+
+        <Label fx:id="messageLabel" wrapText="true"/>
+
+        <Hyperlink text="Can't verify? Contact volunteer support."/>
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <VBox alignment="CENTER" styleClass="footer">
+        <Hyperlink text="← Back to account"/>
+    </VBox>
+
+</VBox>
