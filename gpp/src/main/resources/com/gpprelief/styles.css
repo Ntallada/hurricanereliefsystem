@@ -55,3 +55,38 @@
     -fx-padding: 10 12 10 12;
 }
 .link { -fx-text-fill: #075FC4; -fx-font-size: 12px; }
+/* ---- Requests screen ---- */
+.banner { -fx-background-color: linear-gradient(to bottom right, #0F2557, #2B63B8); -fx-padding: 20 16 16 16; }
+.banner-title { -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; }
+.banner-col { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; }
+.icon-circle { -fx-background-color: #E8F2FC; -fx-background-radius: 60; }
+.nav-bar { -fx-background-color: white; -fx-border-color: #E1E9F4; -fx-border-width: 1 0 0 0; }
+
+.icon-button, .nav-button, .nav-button-selected {
+    -fx-background-color: transparent; -fx-text-fill: #15335F; -fx-effect: none;
+    -fx-border-color: transparent; -fx-padding: 6 12 6 12;
+}
+.nav-button { -fx-text-fill: #58749B; -fx-font-size: 11px; }
+.nav-button-selected { -fx-background-color: #E1ECFA; -fx-background-radius: 20; -fx-text-fill: #2B63B8; -fx-font-weight: bold; -fx-font-size: 11px; }
+.icon-button:hover, .nav-button:hover, .icon-button:pressed, .nav-button:pressed, .icon-button:focused, .nav-button:focused { -fx-background-color: transparent; -fx-border-color: transparent; }
+.nav-button-selected:hover, .nav-button-selected:pressed, .nav-button-selected:focused { -fx-background-color: #E1ECFA; -fx-border-color: transparent; }
+/* ---- Request form ---- */
+.danger-button, .danger-button:pressed, .danger-button:focused { -fx-background-color: #B0373B; }
+.danger-button:hover { -fx-background-color: #C24549; }
+.combo-box.input { -fx-padding: 0 4 0 0; }
+.combo-box.input .arrow-button { -fx-background-color: transparent; }
+.text-area.input { -fx-padding: 4; }
+.text-area.input .content { -fx-background-color: transparent; }
+.text-area.input .scroll-pane { -fx-background-color: transparent; }
+/* ---- Request details ---- */
+.status-label { -fx-text-fill: #2B63B8; -fx-font-size: 12px; -fx-font-weight: bold; }
+.check-banner { -fx-background-color: #E3EDFC; -fx-background-radius: 16; }
+.card { -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 18; }
+.card-heading { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0B1F44; }
+.card-text { -fx-font-size: 13px; -fx-text-fill: #385A80; }
+.info-card { -fx-background-color: #E8F2FC; -fx-background-radius: 16; -fx-padding: 16; }
+.outline-button, .outline-button:focused, .outline-button:pressed {
+    -fx-background-color: white; -fx-text-fill: #2B63B8; -fx-effect: none;
+    -fx-border-color: #C5D6E9; -fx-border-width: 1; -fx-border-radius: 22; -fx-background-radius: 22;
+}
+.outline-button:hover { -fx-background-color: #F0F6FF; }

@@ -36,6 +36,10 @@ public class LoginController {
     }
 
     @FXML
+        private void goToSignup() throws IOException {
+        App.setRoot("signup");
+}
+    @FXML
     private void back() throws IOException {
         App.setRoot("welcome");
     }

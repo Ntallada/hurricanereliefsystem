@@ -80,4 +80,25 @@ public class HurricaneReliefFacade {
         }
         return true;
     }
+
+    public boolean cancelRequest(ReliefRequest request) {
+        if (!(currentUser instanceof Victim) || request == null) {
+            return false;
+        }
+        String owner = currentUser.getFirstName() + " " + currentUser.getLastName();
+        if (!owner.equals(request.getVictimName())) {
+            return false;
+        }
+        String previousStatus = request.getStatus();
+        if ("COMPLETED".equalsIgnoreCase(previousStatus) || "CANCELLED".equalsIgnoreCase(previousStatus)) {
+            return false;
+        }
+        request.updateStatus(request.getUrgencyLevel(), "CANCELLED");
+        if (!DataWriter.saveRequests(requests.getRequests())) {
+            request.updateStatus(request.getUrgencyLevel(), previousStatus);
+            return false;
+        }
+        return true;
+    }
 }
+
