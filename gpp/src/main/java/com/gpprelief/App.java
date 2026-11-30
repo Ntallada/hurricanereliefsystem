@@ -13,7 +13,7 @@ import java.io.IOException;
  */
 public class App extends Application {
 
-    privat   e static Scene scene;
+    private static Scene scene;
 
     @Override
     public void start(Stage stage) throws IOException {

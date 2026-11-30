@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gpprelief.VolunteerPreferencesController"
+      prefWidth="310"
+      prefHeight="920"
+      spacing="10"
+      stylesheets="@VolunteerPreferences.css"
+      styleClass="page">
+
+    <HBox alignment="CENTER" styleClass="header">
+        <Label text="GPP Relief" styleClass="brand"/>
+    </HBox>
+
+    <VBox spacing="10" styleClass="content">
+        <Label text="STEP 3 OF 3 · DETAILS" styleClass="step"/>
+
+        <Label text="How can you help?" styleClass="title"/>
+
+        <Label text="Match with requests that fit you."
+            styleClass="subtitle"/>
+
+        <ProgressBar progress="1.0" maxWidth="Infinity"/>
+
+        <VBox spacing="5" styleClass="info-box">
+            <Label text="ID submitted · review pending"
+                styleClass="info-title"/>
+
+            <Label text="You can finish your profile while we review your ID. Accepting requests requires approval."
+                styleClass="subtitle"
+                wrapText="true"/>
+        </VBox>
+
+        <Label text="Vehicle type"/>
+
+        <fx:define>
+            <ToggleGroup fx:id="vehicleGroup"/>
+        </fx:define>
+
+        <HBox spacing="5">
+            <ToggleButton text="Car"
+                toggleGroup="$vehicleGroup"
+                maxWidth="Infinity"
+                HBox.hgrow="ALWAYS"/>
+
+            <ToggleButton text="SUV"
+                toggleGroup="$vehicleGroup"
+                maxWidth="Infinity"
+                HBox.hgrow="ALWAYS"/>
+
+            <ToggleButton text="Van"
+                toggleGroup="$vehicleGroup"
+                maxWidth="Infinity"
+                HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="5">
+            <ToggleButton text="Truck"
+                toggleGroup="$vehicleGroup"
+                maxWidth="Infinity"
+                HBox.hgrow="ALWAYS"/>
+
+            <ToggleButton text="Bicycle"
+                toggleGroup="$vehicleGroup"
+                maxWidth="Infinity"
+                HBox.hgrow="ALWAYS"/>
+
+            <ToggleButton text="No vehicle"
+                toggleGroup="$vehicleGroup"
+                maxWidth="Infinity"
+                HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Make / model"/>
+                <TextField fx:id="modelField"
+                    promptText="Toyota RAV4"
+                    prefWidth="125"/>
+            </VBox>
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Color"/>
+                <TextField fx:id="colorField"
+                    promptText="Silver"
+                    prefWidth="125"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Passenger seats"/>
+                <ComboBox fx:id="seatsBox"
+                    promptText="3 available"
+                    maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="License plate"/>
+                <TextField fx:id="plateField"
+                    promptText="ABC 123"
+                    prefWidth="125"/>
+            </VBox>
+        </HBox>
+
+        <CheckBox fx:id="licenseCheckBox"
+            text="My license and vehicle insurance are valid."
+            wrapText="true"/>
+
+        <Label text="Ways I can help"/>
+
+        <VBox spacing="5" styleClass="info-box">
+            <HBox spacing="10">
+                <CheckBox fx:id="supplyCheckBox"
+                    text="Supply delivery"/>
+
+                <CheckBox fx:id="transportCheckBox"
+                    text="Transport"/>
+            </HBox>
+
+            <Label text="Other options: shelter support · pet assistance"
+                styleClass="subtitle"
+                wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Service ZIP"/>
+                <TextField fx:id="zipField"
+                    promptText="29201"
+                    prefWidth="125"/>
+            </VBox>
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Travel radius"/>
+                <ComboBox fx:id="radiusBox"
+                    promptText="10 miles"
+                    maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+
+        <Label text="Emergency contact · name and phone"/>
+
+        <TextField fx:id="emergencyField"
+            promptText="Jordan Lee · (803) 555-0148"/>
+
+        <Button text="Finish volunteer profile →"
+            onAction="#finishProfile"
+            maxWidth="Infinity"/>
+
+        <Label fx:id="messageLabel" wrapText="true"/>
+
+        <Label text="You can update these details in your profile."
+            styleClass="subtitle"
+            wrapText="true"/>
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <VBox alignment="CENTER" styleClass="footer">
+        <Hyperlink text="← Back to photo ID"/>
+    </VBox>
+
+</VBox>
