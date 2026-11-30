@@ -2,40 +2,156 @@ package com.controllers;
 
 import com.gpprelief.App;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 public class SheltersController {
 
+    // View Panes 
+    @FXML private ScrollPane mapOverviewPane;
+    @FXML private ScrollPane browseListPane;
+    @FXML private ScrollPane searchFiltersPane;
+    @FXML private ScrollPane filteredResultsPane;
+    @FXML private ScrollPane shelterDetailsPane;
+
+    //  Map & Overview Controls 
     @FXML private Pane mapContainer;
     @FXML private Pane mapCanvas;
     @FXML private StackPane pin1;
     @FXML private StackPane pin2;
     @FXML private Label selectedMapPinLabel;
-    @FXML private Label resultsCountLabel;
-    @FXML private TextField searchField;
-    @FXML private VBox shelterListContainer;
-    @FXML private VBox shelterCard1;
-    @FXML private VBox shelterCard2;
+    @FXML private TextField mapSearchField;
+    @FXML private Label overviewCountLabel;
+    @FXML private VBox overviewShelterList;
 
+    // Browse List Controls
+    @FXML private TextField browseSearchField;
+    @FXML private Label browseCountLabel;
+    @FXML private Label browseSortLabel;
+    @FXML private VBox browseShelterList;
+
+    // Search & Filters Controls
+    @FXML private TextField filterLocationField;
+    @FXML private Button radius5Btn;
+    @FXML private Button radius10Btn;
+    @FXML private Button radius25Btn;
+    @FXML private Button servicePetBtn;
+    @FXML private Button serviceFamilyBtn;
+    @FXML private Button serviceMealsBtn;
+    @FXML private Button serviceAccessBtn;
+    @FXML private Button sortDistanceBtn;
+    @FXML private Button sortNameBtn;
+    @FXML private Button applyFiltersButton;
+
+    // Filtered Results Controls
+    @FXML private Label filteredSubtitleLabel;
+    @FXML private TextField filteredLocationDisplay;
+    @FXML private FlowPane activeFilterChipsPane;
+    @FXML private Label filteredCountLabel;
+    @FXML private Label filteredSortLabel;
+    @FXML private VBox filteredShelterList;
+
+    // Details Controls 
+    @FXML private Label detailNameLabel;
+    @FXML private Label detailCategoryLabel;
+    @FXML private Label detailDistanceLabel;
+    @FXML private Label detailDescriptionLabel;
+    @FXML private Label detailFeature1Label;
+    @FXML private Label detailFeature2Label;
+    @FXML private Label detailAddressLabel;
+
+    // Map & Filter State 
     private double zoomLevel = 1.0;
     private double dragStartX;
     private double dragStartY;
-    private boolean filterActive = false;
+
+    private final List<ShelterItem> allShelters = new ArrayList<>();
+    private final Set<String> activeServices = new LinkedHashSet<>();
+    private int selectedRadiusMiles = 5;
+    private String sortBy = "DISTANCE"; // "DISTANCE" or "NAME"
+    private String searchQuery = "";
+    private ShelterItem selectedShelter;
+    private ScrollPane previousPane;
+
+    public static class ShelterItem {
+        public final int id;
+        public final String name;
+        public final String category;
+        public final double distanceMiles;
+        public final String address;
+        public final String phone;
+        public final String description;
+        public final List<String> features;
+
+        public ShelterItem(int id, String name, String category, double distanceMiles,
+                           String address, String phone, String description, List<String> features) {
+            this.id = id;
+            this.name = name;
+            this.category = category;
+            this.distanceMiles = distanceMiles;
+            this.address = address;
+            this.phone = phone;
+            this.description = description;
+            this.features = features;
+        }
+    }
 
     @FXML
     public void initialize() {
+        seedSampleShelters();
+        selectedShelter = allShelters.get(0);
+        previousPane = mapOverviewPane;
+
         clipMapToContainer();
         enableMapPanning();
+        wireSearchBars();
+        refreshAllViews();
+    }
 
-        if (searchField != null) {
-            searchField.textProperty().addListener((obs, oldVal, newVal) -> applyFilters());
-        }
+    private void seedSampleShelters() {
+        allShelters.clear();
+        allShelters.add(new ShelterItem(
+                1,
+                "Community Center",
+                "Emergency shelter",
+                1.2,
+                "420 Main Street, Columbia, SC",
+                "(803) 555-0142",
+                "Emergency shelter providing hot meals and an accessible entrance.",
+                List.of("Meals", "Accessible entrance")
+        ));
+        allShelters.add(new ShelterItem(
+                2,
+                "Northside High School",
+                "Emergency shelter",
+                2.4,
+                "1400 Northside Blvd, Columbia, SC",
+                "(803) 555-0198",
+                "Emergency shelter with a family area and pet-friendly facilities.",
+                List.of("Family area", "Pet-friendly")
+        ));
     }
 
     private void clipMapToContainer() {
@@ -82,7 +198,7 @@ public class SheltersController {
     private void handleZoomOut() {
         zoomLevel = Math.max(0.85, Math.round((zoomLevel - 0.15) * 100.0) / 100.0);
         applyZoom();
-        if (zoomLevel <= 1.0) {
+        if (zoomLevel <= 1.0 && mapCanvas != null) {
             mapCanvas.setTranslateX(0);
             mapCanvas.setTranslateY(0);
         }
@@ -96,17 +212,18 @@ public class SheltersController {
 
     @FXML
     private void handlePin1Click() {
-        selectShelter(1, "Community Center", pin1, pin2);
+        selectShelterPin(allShelters.get(0), pin1, pin2);
     }
 
     @FXML
     private void handlePin2Click() {
-        selectShelter(2, "Northside High School", pin2, pin1);
+        selectShelterPin(allShelters.get(1), pin2, pin1);
     }
 
-    private void selectShelter(int number, String name, StackPane activePin, StackPane inactivePin) {
+    private void selectShelterPin(ShelterItem item, StackPane activePin, StackPane inactivePin) {
+        selectedShelter = item;
         if (selectedMapPinLabel != null) {
-            selectedMapPinLabel.setText(number + " " + name);
+            selectedMapPinLabel.setText(item.id + "  " + item.name);
         }
         if (activePin != null) {
             activePin.setScaleX(1.25);
@@ -118,75 +235,319 @@ public class SheltersController {
         }
     }
 
-    @FXML
-    private void handleFilterClick() {
-        filterActive = !filterActive;
-        applyFilters();
+    private void wireSearchBars() {
+        if (mapSearchField != null) {
+            mapSearchField.textProperty().addListener((obs, o, n) -> {
+                searchQuery = n == null ? "" : n.trim();
+                if (browseSearchField != null && !browseSearchField.getText().equals(searchQuery)) {
+                    browseSearchField.setText(searchQuery);
+                }
+                refreshAllViews();
+            });
+        }
+        if (browseSearchField != null) {
+            browseSearchField.textProperty().addListener((obs, o, n) -> {
+                searchQuery = n == null ? "" : n.trim();
+                if (mapSearchField != null && !mapSearchField.getText().equals(searchQuery)) {
+                    mapSearchField.setText(searchQuery);
+                }
+                refreshAllViews();
+            });
+        }
     }
 
-    private void applyFilters() {
-        String q = (searchField == null || searchField.getText() == null)
-                ? ""
-                : searchField.getText().trim().toLowerCase();
+    private List<ShelterItem> getFilteredShelters() {
+        String q = searchQuery.toLowerCase();
+        return allShelters.stream()
+                .filter(s -> s.distanceMiles <= selectedRadiusMiles)
+                .filter(s -> q.isEmpty()
+                        || s.name.toLowerCase().contains(q)
+                        || s.address.toLowerCase().contains(q)
+                        || s.features.stream().anyMatch(f -> f.toLowerCase().contains(q)))
+                .filter(s -> activeServices.isEmpty() || s.features.containsAll(activeServices))
+                .sorted(sortBy.equals("NAME")
+                        ? Comparator.comparing(s -> s.name)
+                        : Comparator.comparingDouble(s -> s.distanceMiles))
+                .collect(Collectors.toList());
+    }
 
-        boolean match1 = q.isEmpty()
-                || "community center".contains(q)
-                || "oak park".contains(q)
-                || "meals".contains(q)
-                || "accessible".contains(q);
+    private void refreshAllViews() {
+        List<ShelterItem> matches = getFilteredShelters();
 
-        boolean match2 = q.isEmpty()
-                || "northside high school".contains(q)
-                || "family area".contains(q)
-                || "pet-friendly".contains(q);
-
-        // Example toggle filter: when active, keep only pet-friendly / family shelters or reset
-        if (filterActive && q.isEmpty()) {
-            match1 = false;
-            match2 = true;
-        }
-
+        boolean match1 = matches.stream().anyMatch(s -> s.id == 1);
+        boolean match2 = matches.stream().anyMatch(s -> s.id == 2);
         setNodeVisible(pin1, match1);
-        setNodeVisible(shelterCard1, match1);
-
         setNodeVisible(pin2, match2);
-        setNodeVisible(shelterCard2, match2);
 
-        int count = (match1 ? 1 : 0) + (match2 ? 1 : 0);
-        if (resultsCountLabel != null) {
-            resultsCountLabel.setText(count + (count == 1 ? " result" : " results"));
+        if (overviewCountLabel != null) {
+            overviewCountLabel.setText(matches.size() + (matches.size() == 1 ? " result" : " results") + " · availability is not live");
+        }
+        if (browseCountLabel != null) {
+            browseCountLabel.setText(matches.size() + " nearby " + (matches.size() == 1 ? "shelter" : "shelters"));
+        }
+        String sortLabelText = sortBy.equals("NAME") ? "A–Z" : "Nearest first";
+        if (browseSortLabel != null) browseSortLabel.setText(sortLabelText);
+        if (filteredSortLabel != null) filteredSortLabel.setText(sortLabelText);
+
+        if (applyFiltersButton != null) {
+            applyFiltersButton.setText("Show " + matches.size() + (matches.size() == 1 ? " shelter →" : " shelters →"));
+        }
+        if (filteredSubtitleLabel != null) {
+            filteredSubtitleLabel.setText(matches.size() + (matches.size() == 1 ? " match" : " matches") + " within " + selectedRadiusMiles + " miles");
+        }
+        if (filteredCountLabel != null) {
+            filteredCountLabel.setText(matches.size() + (matches.size() == 1 ? " shelter found" : " shelters found"));
+        }
+
+        populateCardContainer(overviewShelterList, matches, true, false);
+        populateCardContainer(browseShelterList, matches, false, false);
+        populateCardContainer(filteredShelterList, matches, false, true);
+        rebuildActiveFilterChips();
+    }
+
+    private void populateCardContainer(VBox container, List<ShelterItem> shelters, boolean compactOverview, boolean showMatchHighlight) {
+        if (container == null) return;
+        container.getChildren().clear();
+
+        for (ShelterItem s : shelters) {
+            VBox card = new VBox(10);
+            card.getStyleClass().add("shelter-card");
+            card.setPadding(new Insets(14));
+
+            HBox topRow = new HBox(10);
+            topRow.setAlignment(Pos.CENTER_LEFT);
+
+            if (compactOverview) {
+                Label numBadge = new Label(String.valueOf(s.id));
+                numBadge.setStyle("-fx-background-color: #0B5ED7; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 14; -fx-min-width: 26; -fx-min-height: 26; -fx-alignment: center;");
+                topRow.getChildren().add(numBadge);
+            }
+
+            VBox infoCol = new VBox(3);
+            HBox.setHgrow(infoCol, Priority.ALWAYS);
+
+            if (!compactOverview) {
+                HBox catRow = new HBox();
+                Label catLabel = new Label(s.category.toUpperCase());
+                catLabel.setStyle("-fx-text-fill: #0B5ED7; -fx-font-weight: bold; -fx-font-size: 10px;");
+                Region sp = new Region();
+                HBox.setHgrow(sp, Priority.ALWAYS);
+                Label distLabel = new Label(s.distanceMiles + " mi");
+                distLabel.getStyleClass().add("muted-text");
+                catRow.getChildren().addAll(catLabel, sp, distLabel);
+                infoCol.getChildren().add(catRow);
+            }
+
+            HBox titleRow = new HBox();
+            titleRow.setAlignment(Pos.CENTER_LEFT);
+            Label nameLabel = new Label(s.name);
+            nameLabel.getStyleClass().add("card-title");
+            titleRow.getChildren().add(nameLabel);
+
+            if (compactOverview) {
+                Region sp = new Region();
+                HBox.setHgrow(sp, Priority.ALWAYS);
+                Label distLabel = new Label(s.distanceMiles + " mi");
+                distLabel.getStyleClass().add("muted-text");
+                titleRow.getChildren().addAll(sp, distLabel);
+            }
+
+            Label featuresLabel = new Label(String.join(" · ", s.features));
+            featuresLabel.getStyleClass().add("card-subtitle");
+            infoCol.getChildren().addAll(titleRow, featuresLabel);
+
+            if (showMatchHighlight && !activeServices.isEmpty()) {
+                Label matchNote = new Label("✓ Matches your " + String.join(", ", activeServices).toLowerCase() + " filter");
+                matchNote.setStyle("-fx-text-fill: #0B5ED7; -fx-font-size: 11px;");
+                infoCol.getChildren().add(matchNote);
+            }
+
+            topRow.getChildren().add(infoCol);
+            card.getChildren().add(topRow);
+
+            if (compactOverview) {
+                HBox bottomRow = new HBox();
+                bottomRow.setAlignment(Pos.CENTER_LEFT);
+                Label badge = new Label(s.category);
+                badge.getStyleClass().add("tag-badge");
+                Region sp = new Region();
+                HBox.setHgrow(sp, Priority.ALWAYS);
+                Button detailsBtn = new Button("View details →");
+                detailsBtn.getStyleClass().add("details-btn");
+                detailsBtn.setOnAction(e -> openShelterDetails(s, mapOverviewPane));
+                bottomRow.getChildren().addAll(badge, sp, detailsBtn);
+                card.getChildren().add(bottomRow);
+            } else {
+                Button viewBtn = new Button("View shelter →");
+                viewBtn.setMaxWidth(Double.MAX_VALUE);
+                viewBtn.getStyleClass().add("details-btn");
+                viewBtn.setOnAction(e -> openShelterDetails(s, filteredResultsPane.isVisible() ? filteredResultsPane : browseListPane));
+                card.getChildren().add(viewBtn);
+            }
+
+            container.getChildren().add(card);
         }
     }
 
-    private void setNodeVisible(javafx.scene.Node node, boolean visible) {
+    private void rebuildActiveFilterChips() {
+        if (activeFilterChipsPane == null) return;
+        activeFilterChipsPane.getChildren().clear();
+
+        for (String service : new ArrayList<>(activeServices)) {
+            Button chip = new Button(service + "  ✕");
+            chip.getStyleClass().add("chip-btn-selected");
+            chip.setOnAction(e -> {
+                activeServices.remove(service);
+                syncFilterButtonsUI();
+                refreshAllViews();
+            });
+            activeFilterChipsPane.getChildren().add(chip);
+        }
+    }
+
+    private void setNodeVisible(Node node, boolean visible) {
         if (node != null) {
             node.setVisible(visible);
             node.setManaged(visible);
         }
     }
 
+    // --- Navigation Between the 5 Shelter Screens ---
+    private void switchVisiblePane(ScrollPane target) {
+        ScrollPane[] panes = { mapOverviewPane, browseListPane, searchFiltersPane, filteredResultsPane, shelterDetailsPane };
+        for (ScrollPane p : panes) {
+            if (p != null) {
+                boolean show = (p == target);
+                p.setVisible(show);
+                p.setManaged(show);
+                if (show) p.setVvalue(0);
+            }
+        }
+    }
+
+    @FXML private void showMapOverview() { switchVisiblePane(mapOverviewPane); }
+    @FXML private void showBrowseListView() { switchVisiblePane(browseListPane); }
+
     @FXML
-    private void handleViewShelter1() {
-        handlePin1Click();
-        // TODO: Navigate to Shelter 1 details view using App.setRoot(...)
+    private void openFiltersView() {
+        syncFilterButtonsUI();
+        refreshAllViews();
+        switchVisiblePane(searchFiltersPane);
     }
 
     @FXML
-    private void handleViewShelter2() {
-        handlePin2Click();
-        // TODO: Navigate to Shelter 2 details view using App.setRoot(...)
+    private void applyAndShowFilteredResults() {
+        if (filteredLocationDisplay != null && filterLocationField != null) {
+            String loc = filterLocationField.getText().trim();
+            filteredLocationDisplay.setText(loc.isEmpty() ? "Current location" : loc);
+        }
+        refreshAllViews();
+        switchVisiblePane(filteredResultsPane);
+    }
+
+    private void openShelterDetails(ShelterItem shelter, ScrollPane returnTo) {
+        this.selectedShelter = shelter;
+        this.previousPane = returnTo;
+
+        if (detailNameLabel != null) detailNameLabel.setText(shelter.name);
+        if (detailCategoryLabel != null) detailCategoryLabel.setText(shelter.category);
+        if (detailDistanceLabel != null) detailDistanceLabel.setText(shelter.distanceMiles + " mi away");
+        if (detailDescriptionLabel != null) detailDescriptionLabel.setText(shelter.description);
+        if (detailAddressLabel != null) detailAddressLabel.setText(shelter.address);
+        if (detailFeature1Label != null) detailFeature1Label.setText(shelter.features.size() > 0 ? shelter.features.get(0) : "General shelter");
+        if (detailFeature2Label != null) detailFeature2Label.setText(shelter.features.size() > 1 ? shelter.features.get(1) : "Open access");
+
+        switchVisiblePane(shelterDetailsPane);
     }
 
     @FXML
-    private void handleMenuClick() {
-        // TODO: Open navigation drawer / menu
+    private void goBackFromDetails() {
+        switchVisiblePane(previousPane != null ? previousPane : browseListPane);
     }
 
     @FXML
-    private void handleNotificationsClick() {
-        // TODO: Open hurricane/shelter alerts dialog
+    private void handleViewOnMapFromDetails() {
+        switchVisiblePane(mapOverviewPane);
+        if (selectedShelter != null) {
+            if (selectedShelter.id == 1) {
+                selectShelterPin(selectedShelter, pin1, pin2);
+            } else {
+                selectShelterPin(selectedShelter, pin2, pin1);
+            }
+            zoomLevel = 1.2;
+            applyZoom();
+        }
     }
 
+    @FXML
+    private void handleContactShelter() {
+        if (selectedShelter == null) return;
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Contact Shelter");
+        alert.setHeaderText(selectedShelter.name);
+        alert.setContentText("Address: " + selectedShelter.address + "\nPhone: " + selectedShelter.phone + "\n\nPlease call ahead to confirm current capacity and check-in rules.");
+        alert.showAndWait();
+    }
+
+    // --- Filter & Sort Button Handlers ---
+    @FXML private void handleUseCurrentLocation() {
+        if (filterLocationField != null) filterLocationField.setText("Current location (Columbia, SC)");
+    }
+
+    @FXML private void selectRadius5() { selectedRadiusMiles = 5; syncFilterButtonsUI(); refreshAllViews(); }
+    @FXML private void selectRadius10() { selectedRadiusMiles = 10; syncFilterButtonsUI(); refreshAllViews(); }
+    @FXML private void selectRadius25() { selectedRadiusMiles = 25; syncFilterButtonsUI(); refreshAllViews(); }
+
+    @FXML private void togglePetFriendly() { toggleService("Pet-friendly"); }
+    @FXML private void toggleFamilyArea() { toggleService("Family area"); }
+    @FXML private void toggleMeals() { toggleService("Meals"); }
+    @FXML private void toggleAccessible() { toggleService("Accessible entrance"); }
+
+    private void toggleService(String service) {
+        if (activeServices.contains(service)) activeServices.remove(service);
+        else activeServices.add(service);
+        syncFilterButtonsUI();
+        refreshAllViews();
+    }
+
+    @FXML private void selectSortDistance() { sortBy = "DISTANCE"; syncFilterButtonsUI(); refreshAllViews(); }
+    @FXML private void selectSortName() { sortBy = "NAME"; syncFilterButtonsUI(); refreshAllViews(); }
+
+    @FXML
+    private void resetAllFilters() {
+        selectedRadiusMiles = 5;
+        activeServices.clear();
+        sortBy = "DISTANCE";
+        searchQuery = "";
+        if (filterLocationField != null) filterLocationField.clear();
+        if (mapSearchField != null) mapSearchField.clear();
+        if (browseSearchField != null) browseSearchField.clear();
+        syncFilterButtonsUI();
+        refreshAllViews();
+    }
+
+    private void syncFilterButtonsUI() {
+        setChipSelected(radius5Btn, selectedRadiusMiles == 5, "5 miles");
+        setChipSelected(radius10Btn, selectedRadiusMiles == 10, "10 miles");
+        setChipSelected(radius25Btn, selectedRadiusMiles == 25, "25 miles");
+
+        setChipSelected(servicePetBtn, activeServices.contains("Pet-friendly"), "Pet-friendly");
+        setChipSelected(serviceFamilyBtn, activeServices.contains("Family area"), "Family area");
+        setChipSelected(serviceMealsBtn, activeServices.contains("Meals"), "Meals");
+        setChipSelected(serviceAccessBtn, activeServices.contains("Accessible entrance"), "Accessible entrance");
+
+        setChipSelected(sortDistanceBtn, sortBy.equals("DISTANCE"), "Distance");
+        setChipSelected(sortNameBtn, sortBy.equals("NAME"), "Name");
+    }
+
+    private void setChipSelected(Button btn, boolean selected, String label) {
+        if (btn == null) return;
+        btn.getStyleClass().removeAll("chip-btn", "chip-btn-selected");
+        btn.getStyleClass().add(selected ? "chip-btn-selected" : "chip-btn");
+        btn.setText(selected ? "✓ " + label : label);
+    }
+
+    // --- Bottom Navigation Bar Handlers ---
     @FXML
     private void goToHome() {
         try {

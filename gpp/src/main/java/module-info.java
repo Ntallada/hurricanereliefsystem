@@ -1,11 +1,9 @@
 module com.gpprelief {
     requires javafx.controls;
     requires javafx.fxml;
-    requires javafx.web;
     requires json.simple;
     requires java.net.http;
     requires junit;
-    requires com.fasterxml.jackson.databind;
 
     opens com.controllers to javafx.fxml;
     opens com.gpprelief to javafx.fxml, javafx.graphics;
