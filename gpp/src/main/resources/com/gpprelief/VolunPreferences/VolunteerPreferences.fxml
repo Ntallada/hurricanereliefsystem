@@ -134,7 +134,7 @@
       <Region VBox.vgrow="ALWAYS" />
       <VBox alignment="CENTER" styleClass="footer">
          <children>
-            <Hyperlink text="← Back to photo ID" />
+            <Hyperlink onAction="#backToPhotoID" text="← Back to photo ID" />
          </children>
       </VBox>
    </children>

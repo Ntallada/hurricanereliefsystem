@@ -153,7 +153,7 @@
       <VBox alignment="CENTER" styleClass="footer">
          <children>
             <Region styleClass="waves" />
-            <Hyperlink styleClass="back-link" text="← Back to account" />
+            <Hyperlink styleClass="back-link" onAction="#backToAccount" text="← Back to account" />
          </children>
       </VBox>
 
