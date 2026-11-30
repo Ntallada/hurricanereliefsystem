@@ -8,7 +8,7 @@ module com.gpprelief {
     //requires javafx.web;
 
     opens com.controllers to javafx.fxml;
-    opens com.gpprelief to javafx.fxml;
+    opens com.gpprelief to javafx.fxml, javafx.graphics;
     exports com.gpprelief;
 
     opens com.model to javafx.fxml;
