@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.CreateAccountController"
+      prefWidth="310"
+      prefHeight="875"
+      spacing="10"
+      stylesheets="@CreateAccount.css"
+      styleClass="page">
+
+    <!-- Header -->
+    <HBox alignment="CENTER" styleClass="header">
+       <Label text="GPP Relief" styleClass="brand"/>
+    </HBox>
+
+    <!-- Account Form -->
+    <VBox spacing="10" styleClass="content">
+        <Label text="STEP 1 OF 3 · ACCOUNT" styleClass="step"/>
+
+        <Label text="Become a volunteer" styleClass="title"/>
+
+        <Label text="A little of your time. A lot of relief."
+              styleClass="subtitle"/>
+
+        <ProgressBar progress="0.33" maxWidth="Infinity"/>
+
+        <!-- Full Name -->
+        <Label text="Full name"/>
+        <TextField fx:id="fullNameField"
+              promptText="Your full name"/>
+
+        <!-- Email -->
+        <Label text="Email address"/>
+        <TextField fx:id="emailField"
+              promptText="you@example.com"/>
+
+        <!-- Mobile Number -->
+        <Label text="Mobile number"/>
+        <TextField fx:id="phoneField"
+              promptText="(803) 555-0123"/>
+
+        <!-- ZIP Code -->
+        <Label text="Home ZIP code"/>
+        <TextField fx:id="zipField"
+              promptText="29201"/>
+
+        <!-- Password -->
+        <Label text="Password"/>
+        <PasswordField fx:id="passwordField"
+              promptText="Create a password"/>
+
+        <Label text="Use 8+ characters, a number and a symbol."
+              styleClass="subtitle"
+              wrapText="true"/>
+
+        <!-- Confirm Password -->
+        <Label text="Confirm password"/>
+        <PasswordField fx:id="confirmPasswordField"
+              promptText="Re-enter your password"/>
+
+        <!-- Requirements -->
+        <CheckBox fx:id="ageCheckBox"
+              text="I am at least 18 years old."/>
+
+        <CheckBox fx:id="termsCheckBox"
+              text="I agree to the Terms and Privacy Policy."
+              wrapText="true"/>
+
+        <!-- Submit Button -->
+        <Button text="Create account &amp; continue →"
+              onAction="#createAccount"
+              maxWidth="Infinity"/>
+
+        <!-- Confirmation or Error Message -->
+        <Label fx:id="messageLabel" wrapText="true"/>
+
+        <Label text="Next: photo ID verification and vehicle details."
+              styleClass="subtitle"
+              wrapText="true"/>
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <!-- Footer -->
+    <VBox alignment="CENTER" styleClass="footer">
+       <Hyperlink text="Already have an account? Log in"/>
+    </VBox>
+
+</VBox>
