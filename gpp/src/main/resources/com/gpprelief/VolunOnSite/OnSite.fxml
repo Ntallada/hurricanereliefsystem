@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="950.0" prefWidth="310.0" styleClass="page" stylesheets="@OnSite.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.OnSiteController">
+   <children>
+      <HBox alignment="CENTER" spacing="10.0" styleClass="header">
+         <children>
+            <ImageView fitWidth="20.0" preserveRatio="true">
+               <image>
+                  <Image url="@menu.png" />
+               </image>
+            </ImageView>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <ImageView fitWidth="30.0" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+
+            <Label styleClass="brand" text="GPP Relief" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <ImageView fitWidth="20.0" preserveRatio="true">
+               <image>
+                  <Image url="@account.png" />
+               </image>
+            </ImageView>
+         </children>
+      </HBox>
+
+      <VBox spacing="12.0" styleClass="content">
+         <children>
+
+            <Label styleClass="step" text="ACTIVE REQUEST · #1048" />
+
+            <Label styleClass="title" text="You've arrived" />
+
+            <Label styleClass="subtitle" text="214 Oak Street · Arrived at 10:42 AM" />
+
+            <VBox spacing="8.0" styleClass="success-box">
+               <children>
+                  <Label styleClass="success-text" text="✓ AT YOUR DESTINATION" />
+
+                  <Label styleClass="success-title" text="Thank you for showing up." />
+
+                  <Label styleClass="subtitle" text="Let Maya know you're here and confirm the handoff before finishing." wrapText="true" />
+
+                  <ProgressBar maxWidth="1.7976931348623157E308" progress="1.0" />
+
+                  <HBox spacing="10.0">
+                     <children>
+                        <Label styleClass="success-text" text="✓ Picked up" />
+                        <Label styleClass="success-text" text="✓ On the way" />
+                        <Label styleClass="success-text" text="✓ Arrived" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <VBox spacing="8.0" styleClass="card">
+               <children>
+                  <Label styleClass="card-title" text="Maya R. · Grocery delivery" />
+
+                  <VBox spacing="3.0">
+                     <children>
+                        <Label styleClass="subtitle" text="214 Oak Street, Columbia, SC 29201" wrapText="true" />
+                        <Label styleClass="subtitle" text="Front door · Please ring the doorbell." wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <HBox spacing="8.0">
+                     <children>
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#callMaya" styleClass="secondary-button" text="Call Maya" HBox.hgrow="ALWAYS" />
+
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#messageMaya" styleClass="secondary-button" text="Message" HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" styleClass="card">
+               <children>
+                  <Label styleClass="card-title" text="Before you complete" />
+
+                  <CheckBox fx:id="collectedCheckBox" mnemonicParsing="false" text="Collected both grocery bags" />
+
+                  <CheckBox fx:id="arrivedCheckBox" mnemonicParsing="false" text="Arrived at the correct address" />
+
+                  <CheckBox fx:id="handoffCheckBox" mnemonicParsing="false" text="Handed groceries to the recipient" wrapText="true" />
+
+                  <Label styleClass="helper-text" text="If no one answers, contact support. Don't leave supplies unattended." wrapText="true" />
+               </children>
+            </VBox>
+
+            <Label styleClass="field-label" text="Delivery note (optional)" />
+
+            <TextArea fx:id="deliveryNote" prefHeight="65.0" promptText="Add any helpful details about the delivery..." wrapText="true" />
+
+            <Button fx:id="completeButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#completeRequest" text="Complete request ✓" />
+
+            <Label fx:id="messageLabel" styleClass="helper-text" text="Confirm the handoff above to complete this request." wrapText="true" />
+
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#reportIssue" styleClass="secondary-button" text="Report an issue" />
+
+            <Label styleClass="helper-text" text="In immediate danger? Call 911." />
+         </children>
+      </VBox>
+
+      <Region VBox.vgrow="ALWAYS" />
+
+      <VBox styleClass="footer">
+         <children>
+            <Region styleClass="waves" />
+
+            <HBox alignment="CENTER" styleClass="navigation">
+               <children>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Home" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@home-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#backToRequests" styleClass="active-nav" text="Requests" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@requests-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Shelters" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@shelters-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openProfile" styleClass="nav-button" text="Account" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@account-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>
