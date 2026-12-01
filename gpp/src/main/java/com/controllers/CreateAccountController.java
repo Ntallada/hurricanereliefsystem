@@ -40,7 +40,7 @@ public class CreateAccountController {
 
         } else {
 
-            App.setRoot("VolunPhotoVerification/PhotoVerification");
+            App.setRoot("VolunPhotoID/PhotoVerify");
         }
     }
 
