@@ -28,7 +28,7 @@ public class LoginController {
 
         boolean ok = HurricaneReliefFacade.getInstance().login(username, password);
         if (ok) {
-            App.setRoot("welcome");
+            App.setRoot("request");
         } else {
             showError("Wrong username or password.");
             txt_password.clear();
