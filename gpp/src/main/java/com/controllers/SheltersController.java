@@ -1,6 +1,8 @@
 package com.controllers;
 
 import com.gpprelief.App;
+import com.model.HurricaneReliefFacade;
+import com.model.Shelter;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,24 +21,33 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
 
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 public class SheltersController {
 
-    // View Panes 
+    // View Panes
     @FXML private ScrollPane mapOverviewPane;
     @FXML private ScrollPane browseListPane;
     @FXML private ScrollPane searchFiltersPane;
     @FXML private ScrollPane filteredResultsPane;
     @FXML private ScrollPane shelterDetailsPane;
 
-    //  Map & Overview Controls 
+    // Map & Overview Controls
     @FXML private Pane mapContainer;
     @FXML private Pane mapCanvas;
     @FXML private StackPane pin1;
@@ -73,7 +84,7 @@ public class SheltersController {
     @FXML private Label filteredSortLabel;
     @FXML private VBox filteredShelterList;
 
-    // Details Controls 
+    // Details Controls
     @FXML private Label detailNameLabel;
     @FXML private Label detailCategoryLabel;
     @FXML private Label detailDistanceLabel;
@@ -82,7 +93,7 @@ public class SheltersController {
     @FXML private Label detailFeature2Label;
     @FXML private Label detailAddressLabel;
 
-    // Map & Filter State 
+    // Map & Filter State
     private double zoomLevel = 1.0;
     private double dragStartX;
     private double dragStartY;
@@ -120,8 +131,13 @@ public class SheltersController {
 
     @FXML
     public void initialize() {
-        seedSampleShelters();
-        selectedShelter = allShelters.get(0);
+        loadSheltersFromFacade();
+        if (!allShelters.isEmpty()) {
+            selectedShelter = allShelters.get(0);
+            if (selectedMapPinLabel != null) {
+                selectedMapPinLabel.setText(selectedShelter.id + "  " + selectedShelter.name);
+            }
+        }
         previousPane = mapOverviewPane;
 
         clipMapToContainer();
@@ -130,28 +146,164 @@ public class SheltersController {
         refreshAllViews();
     }
 
-    private void seedSampleShelters() {
+    private void loadSheltersFromFacade() {
         allShelters.clear();
-        allShelters.add(new ShelterItem(
-                1,
-                "Community Center",
-                "Emergency shelter",
-                1.2,
-                "420 Main Street, Columbia, SC",
-                "(803) 555-0142",
-                "Emergency shelter providing hot meals and an accessible entrance.",
-                List.of("Meals", "Accessible entrance")
-        ));
-        allShelters.add(new ShelterItem(
-                2,
-                "Northside High School",
-                "Emergency shelter",
-                2.4,
-                "1400 Northside Blvd, Columbia, SC",
-                "(803) 555-0198",
-                "Emergency shelter with a family area and pet-friendly facilities.",
-                List.of("Family area", "Pet-friendly")
-        ));
+        List<JSONObject> rawJsonList = readRawJsonList();
+        Map<String, JSONObject> rawJsonByName = new HashMap<>();
+        for (JSONObject obj : rawJsonList) {
+            String jsonName = getString(obj, "name", "");
+            if (!jsonName.isEmpty()) {
+                rawJsonByName.put(jsonName.toLowerCase(), obj);
+            }
+        }
+
+        HurricaneReliefFacade facade = HurricaneReliefFacade.getInstance();
+        List<Shelter> facadeShelters = facade.getShelters();
+
+        if (facadeShelters != null && !facadeShelters.isEmpty()) {
+            int index = 1;
+            for (Shelter s : facadeShelters) {
+                if (s == null) continue;
+
+                String rawName = s.getName() != null ? s.getName() : "Unnamed Shelter";
+                Shelter matchedShelter = facade.getShelterByName(rawName);
+                String name = (matchedShelter != null && matchedShelter.getName() != null)
+                        ? matchedShelter.getName()
+                        : rawName;
+
+                JSONObject extra = rawJsonByName.get(name.toLowerCase());
+
+                String location = getString(extra, "location", "Address unavailable");
+                String status = getString(extra, "status", "OPEN");
+                String phone = getString(extra, "phone", "(843) 555-010" + index);
+                double distance = getDouble(extra, "distanceMiles", Math.round((1.2 + (index - 1) * 1.2) * 10.0) / 10.0);
+                long occupancy = getLong(extra, "occupancy", 0);
+                long capacity = getLong(extra, "capacity", 0);
+                boolean petFriendly = getBoolean(extra, "petFriendly", false);
+                boolean hasMedical = getBoolean(extra, "hasMedicalStaff", false);
+                boolean mealsAvailable = getBoolean(extra, "mealsAvailable", "OPEN".equalsIgnoreCase(status));
+                boolean accessibleEntrance = getBoolean(extra, "accessibleEntrance", hasMedical);
+                boolean isFamilyShelter = name.toLowerCase().contains("family")
+                        || (extra != null && extra.get("occupants") instanceof JSONArray occArr && !occArr.isEmpty());
+
+                List<String> features = new ArrayList<>();
+                if (petFriendly) features.add("Pet-friendly");
+                if (isFamilyShelter) features.add("Family area");
+                if (mealsAvailable) features.add("Meals");
+                if (accessibleEntrance) features.add("Accessible entrance");
+                if (hasMedical) features.add("Medical staff");
+
+                String description = status
+                        + " · Occupancy " + occupancy + "/" + capacity
+                        + (petFriendly ? " · Pet-friendly" : " · No pets")
+                        + (hasMedical ? " · Medical staff on site" : "");
+
+                allShelters.add(new ShelterItem(
+                        index++,
+                        name,
+                        hasMedical ? "Medical shelter" : "Emergency shelter",
+                        distance,
+                        location,
+                        phone,
+                        description,
+                        features
+                ));
+            }
+            
+        } else {
+            int index = 1;
+            for (JSONObject obj : rawJsonList) {
+                String name = getString(obj, "name", "Unnamed Shelter");
+                String location = getString(obj, "location", "Address unavailable");
+                String status = getString(obj, "status", "OPEN");
+                String phone = getString(obj, "phone", "(843) 555-010" + index);
+                double distance = getDouble(obj, "distanceMiles", Math.round((1.2 + (index - 1) * 1.2) * 10.0) / 10.0);
+                long occupancy = getLong(obj, "occupancy", 0);
+                long capacity = getLong(obj, "capacity", 0);
+                boolean petFriendly = getBoolean(obj, "petFriendly", false);
+                boolean hasMedical = getBoolean(obj, "hasMedicalStaff", false);
+                boolean mealsAvailable = getBoolean(obj, "mealsAvailable", "OPEN".equalsIgnoreCase(status));
+                boolean accessibleEntrance = getBoolean(obj, "accessibleEntrance", hasMedical);
+                boolean isFamilyShelter = name.toLowerCase().contains("family")
+                        || (obj.get("occupants") instanceof JSONArray arr && !arr.isEmpty());
+
+                List<String> features = new ArrayList<>();
+                if (petFriendly) features.add("Pet-friendly");
+                if (isFamilyShelter) features.add("Family area");
+                if (mealsAvailable) features.add("Meals");
+                if (accessibleEntrance) features.add("Accessible entrance");
+                if (hasMedical) features.add("Medical staff");
+
+                String description = status
+                        + " · Occupancy " + occupancy + "/" + capacity
+                        + (petFriendly ? " · Pet-friendly" : " · No pets")
+                        + (hasMedical ? " · Medical staff on site" : "");
+
+                allShelters.add(new ShelterItem(
+                        index++,
+                        name,
+                        hasMedical ? "Medical shelter" : "Emergency shelter",
+                        distance,
+                        location,
+                        phone,
+                        description,
+                        features
+                ));
+            }
+        }
+    }
+
+    private List<JSONObject> readRawJsonList() {
+        List<JSONObject> list = new ArrayList<>();
+        JSONParser parser = new JSONParser();
+        List<Path> paths = List.of(
+                Path.of("json/shelters.json"),
+                Path.of("gpp/json/shelters.json"),
+                Path.of("src/main/resources/json/shelters.json")
+        );
+
+        for (Path p : paths) {
+            if (Files.exists(p)) {
+                try (Reader reader = Files.newBufferedReader(p, StandardCharsets.UTF_8)) {
+                    Object parsed = parser.parse(reader);
+                    if (parsed instanceof JSONArray arr) {
+                        for (Object item : arr) {
+                            if (item instanceof JSONObject obj) {
+                                list.add(obj);
+                            }
+                        }
+                        break;
+                    }
+                } catch (Exception ignored) {
+                    // Fall through to next candidate path
+                }
+            }
+        }
+        return list;
+    }
+
+    private String getString(JSONObject obj, String key, String fallback) {
+        if (obj == null) return fallback;
+        Object val = obj.get(key);
+        return val != null ? val.toString() : fallback;
+    }
+
+    private boolean getBoolean(JSONObject obj, String key, boolean fallback) {
+        if (obj == null) return fallback;
+        Object val = obj.get(key);
+        return val instanceof Boolean b ? b : fallback;
+    }
+
+    private double getDouble(JSONObject obj, String key, double fallback) {
+        if (obj == null) return fallback;
+        Object val = obj.get(key);
+        return val instanceof Number n ? n.doubleValue() : fallback;
+    }
+
+    private long getLong(JSONObject obj, String key, long fallback) {
+        if (obj == null) return fallback;
+        Object val = obj.get(key);
+        return val instanceof Number n ? n.longValue() : fallback;
     }
 
     private void clipMapToContainer() {
@@ -212,12 +364,16 @@ public class SheltersController {
 
     @FXML
     private void handlePin1Click() {
-        selectShelterPin(allShelters.get(0), pin1, pin2);
+        if (!allShelters.isEmpty()) {
+            selectShelterPin(allShelters.get(0), pin1, pin2);
+        }
     }
 
     @FXML
     private void handlePin2Click() {
-        selectShelterPin(allShelters.get(1), pin2, pin1);
+        if (allShelters.size() > 1) {
+            selectShelterPin(allShelters.get(1), pin2, pin1);
+        }
     }
 
     private void selectShelterPin(ShelterItem item, StackPane activePin, StackPane inactivePin) {
@@ -347,9 +503,9 @@ public class SheltersController {
             if (compactOverview) {
                 Region sp = new Region();
                 HBox.setHgrow(sp, Priority.ALWAYS);
-                Label distLabel = new Label(s.distanceMiles + " mi");
-                distLabel.getStyleClass().add("muted-text");
-                titleRow.getChildren().addAll(sp, distLabel);
+                Label dist = new Label(s.distanceMiles + " mi");
+                dist.getStyleClass().add("muted-text");
+                titleRow.getChildren().addAll(sp, dist);
             }
 
             Label featuresLabel = new Label(String.join(" · ", s.features));
@@ -378,11 +534,11 @@ public class SheltersController {
                 bottomRow.getChildren().addAll(badge, sp, detailsBtn);
                 card.getChildren().add(bottomRow);
             } else {
-                Button viewBtn = new Button("View shelter →");
-                viewBtn.setMaxWidth(Double.MAX_VALUE);
-                viewBtn.getStyleClass().add("details-btn");
-                viewBtn.setOnAction(e -> openShelterDetails(s, filteredResultsPane.isVisible() ? filteredResultsPane : browseListPane));
-                card.getChildren().add(viewBtn);
+                Button btn = new Button("View shelter →");
+                btn.setMaxWidth(Double.MAX_VALUE);
+                btn.getStyleClass().add("details-btn");
+                btn.setOnAction(e -> openShelterDetails(s, filteredResultsPane.isVisible() ? filteredResultsPane : browseListPane));
+                card.getChildren().add(btn);
             }
 
             container.getChildren().add(card);
@@ -454,7 +610,7 @@ public class SheltersController {
         if (detailDistanceLabel != null) detailDistanceLabel.setText(shelter.distanceMiles + " mi away");
         if (detailDescriptionLabel != null) detailDescriptionLabel.setText(shelter.description);
         if (detailAddressLabel != null) detailAddressLabel.setText(shelter.address);
-        if (detailFeature1Label != null) detailFeature1Label.setText(shelter.features.size() > 0 ? shelter.features.get(0) : "General shelter");
+        if (detailFeature1Label != null) detailFeature1Label.setText(!shelter.features.isEmpty() ? shelter.features.get(0) : "General shelter");
         if (detailFeature2Label != null) detailFeature2Label.setText(shelter.features.size() > 1 ? shelter.features.get(1) : "Open access");
 
         switchVisiblePane(shelterDetailsPane);
@@ -490,8 +646,9 @@ public class SheltersController {
     }
 
     // --- Filter & Sort Button Handlers ---
-    @FXML private void handleUseCurrentLocation() {
-        if (filterLocationField != null) filterLocationField.setText("Current location (Columbia, SC)");
+    @FXML
+    private void handleUseCurrentLocation() {
+        if (filterLocationField != null) filterLocationField.setText("Current location (Charleston, SC)");
     }
 
     @FXML private void selectRadius5() { selectedRadiusMiles = 5; syncFilterButtonsUI(); refreshAllViews(); }
