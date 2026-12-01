@@ -106,4 +106,13 @@ public class RequestDetailsController {
     private void goHome() throws IOException {
         App.setRoot("welcome");
     }
+    @FXML
+    private void goShelters() throws IOException {
+        App.setRoot("shelters");
+    }
+
+    @FXML
+    private void goAccount() throws IOException {
+        App.setRoot("welcome");  
+    }
 }

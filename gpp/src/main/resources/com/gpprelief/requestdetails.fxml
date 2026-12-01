@@ -16,11 +16,11 @@
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="title" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" styleClass="icon-button" text="👤" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="👤" />
          </children>
       </HBox>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
@@ -38,7 +38,7 @@
                   </StackPane>
                   <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="title" text="Your request is submitted" textAlignment="CENTER" wrapText="true" />
                   <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="subtitle" text="We've received your details. A relief coordinator will review your request." textAlignment="CENTER" wrapText="true" />
-                  <VBox spacing="12.0" styleClass="card">
+                  <VBox spacing="12.0" styleClass="detail-card">
                      <children>
                         <Label fx:id="lbl_aid" styleClass="card-heading" text="Aid type" wrapText="true" />
                         <Label fx:id="lbl_who" styleClass="card-text" text="Name · people" wrapText="true" />
