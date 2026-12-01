@@ -89,7 +89,6 @@ public class HurricaneReliefFacade {
         return true;
     }
 
-<<<<<<< HEAD
     // --- Shelters ---
     public ArrayList<Shelter> getShelters() {
         return shelters != null && shelters.getShelters() != null
@@ -108,8 +107,7 @@ public class HurricaneReliefFacade {
         }
         return null;
     }
-}
-=======
+
     public boolean cancelRequest(ReliefRequest request) {
         if (!(currentUser instanceof Victim) || request == null) {
             return false;
@@ -131,4 +129,3 @@ public class HurricaneReliefFacade {
     }
 }
 
->>>>>>> 7af6854964e309fd490885b7fa2ebc67b17462d6
