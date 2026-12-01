@@ -41,7 +41,7 @@
                   <Hyperlink minWidth="-Infinity" styleClass="link" text="Forgot password?" />
                </children>
             </HBox>
-            <Button fx:id="btn_login" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#login" text="Log In" />
+            <Button fx:id="btn_login" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#login" text=" Log In " />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
                   <Separator prefWidth="0.0" HBox.hgrow="ALWAYS" />
@@ -49,7 +49,7 @@
                   <Separator prefWidth="0.0" HBox.hgrow="ALWAYS" />
                </children>
             </HBox>
-            <Hyperlink alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="link" text="New to GPP Relief? Create an account" />
+            <Hyperlink alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#goToSignup" styleClass="link" text="New to GPP Relief? Create an account" />
          </children>
       </VBox>
    </children>

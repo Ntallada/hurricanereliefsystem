@@ -1,108 +1,161 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.gpprelief.PhotoVerificationController"
-      prefWidth="310"
-      prefHeight="875"
-      spacing="10"
-      stylesheets="@PhotoVerify.css"
-      styleClass="page">
+<VBox prefHeight="950.0" prefWidth="330.0" styleClass="page" stylesheets="@PhotoVerify.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.PhotoVerificationController">
+   <children>
+      <HBox alignment="CENTER" spacing="10.0" styleClass="header">
+         <children>
+            <ImageView fitWidth="20.0" preserveRatio="true">
+               <image>
+                  <Image url="@menu.png" />
+               </image>
+            </ImageView>
 
-    <HBox alignment="CENTER" styleClass="header">
-        <Label text="GPP Relief" styleClass="brand"/>
-    </HBox>
+            <Region HBox.hgrow="ALWAYS" />
 
-    <VBox spacing="12" styleClass="content">
-        <Label text="STEP 2 OF 3 · PHOTO ID"
-            styleClass="step"/>
+            <ImageView fitWidth="32.0" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
 
-        <Label text="Verify your identity"
-            styleClass="title"/>
+            <Label styleClass="brand" text="GPP Relief" />
 
-        <Label text="Help keep our community safe."
-            styleClass="subtitle"/>
+            <Region HBox.hgrow="ALWAYS" />
 
-        <ProgressBar progress="0.66" maxWidth="Infinity"/>
+            <ImageView fitWidth="22.0" preserveRatio="true">
+               <image>
+                  <Image url="@account.png" />
+               </image>
+            </ImageView>
+         </children>
+      </HBox>
 
-        <VBox spacing="5" styleClass="info-box">
+      <VBox spacing="13.0" styleClass="content">
+         <children>
+            <VBox spacing="8.0">
+               <children>
+                  <Label styleClass="step" text="STEP 2 OF 3 · PHOTO ID" />
+                  <Label styleClass="title" text="Verify your identity" />
+                  <Label styleClass="subtitle" text="Help keep our community safe." />
 
-            <Label text="Your ID stays private"
-                styleClass="info-title"/>
+                  <HBox spacing="5.0">
+                     <children>
+                        <Region styleClass="progress-active" HBox.hgrow="ALWAYS" />
+                        <Region styleClass="progress-active" HBox.hgrow="ALWAYS" />
+                        <Region styleClass="progress-inactive" HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
 
-            <Label text="Only authorized reviewers can access your ID. It is never shown on your public profile."
-                styleClass="subtitle"
-                wrapText="true"/>
-        </VBox>
+            <VBox spacing="5.0" styleClass="info-box">
+               <children>
+                  <Label styleClass="info-title" text="Your ID stays private" />
+                  <Label styleClass="subtitle" text="Only authorized reviewers can access your ID. It is never shown on your public profile." wrapText="true" />
+               </children>
+            </VBox>
 
-        <Label text="Government-issued photo ID"/>
+            <VBox spacing="6.0">
+               <children>
+                  <Label styleClass="field-label" text="Government-issued photo ID" />
+                  <ComboBox fx:id="idType" maxWidth="1.7976931348623157E308" promptText="Driver's license" />
+               </children>
+            </VBox>
 
-        <ComboBox fx:id="idType"
-            promptText="Select ID type"
-            maxWidth="Infinity"/>
+            <VBox spacing="5.0" styleClass="photo-card">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitWidth="15.0" preserveRatio="true">
+                           <image>
+                              <Image url="@document.png" />
+                           </image>
+                        </ImageView>
+                        <Label styleClass="card-title" text="Front of ID" />
+                     </children>
+                  </HBox>
 
-        <VBox spacing="5" styleClass="photo-card">
-            <Label text="Front of ID" styleClass="card-title"/>
+                  <Label fx:id="frontStatus" styleClass="subtitle" text="Front uploaded · JPG, 2.1 MB" />
+                  <Label styleClass="success-title" text="✓ Photo quality check passed" />
+                  <Hyperlink onAction="#uploadFront" text="Replace photo" />
+               </children>
+            </VBox>
 
-            <Label fx:id="frontStatus"
-                text="No photo uploaded"
-                styleClass="subtitle"/>
+            <VBox spacing="5.0" styleClass="photo-card">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitWidth="15.0" preserveRatio="true">
+                           <image>
+                              <Image url="@document.png" />
+                           </image>
+                        </ImageView>
+                        <Label styleClass="card-title" text="Back of ID" />
+                     </children>
+                  </HBox>
 
-            <Hyperlink text="Upload photo"
-                onAction="#uploadFront"/>
-        </VBox>
+                  <Label fx:id="backStatus" styleClass="subtitle" text="Back uploaded · JPG, 1.8 MB" />
+                  <Label styleClass="success-title" text="✓ Photo quality check passed" />
+                  <Hyperlink onAction="#uploadBack" text="Replace photo" />
+               </children>
+            </VBox>
 
-        <VBox spacing="5" styleClass="photo-card">
-            <Label text="Back of ID" styleClass="card-title"/>
+            <VBox spacing="5.0" styleClass="photo-card">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitWidth="15.0" preserveRatio="true">
+                           <image>
+                              <Image url="@document.png" />
+                           </image>
+                        </ImageView>
+                        <Label styleClass="card-title" text="Selfie check" />
+                     </children>
+                  </HBox>
 
-            <Label fx:id="backStatus"
-                text="No photo uploaded"
-                styleClass="subtitle"/>
+                  <Label fx:id="selfieStatus" styleClass="subtitle" text="Selfie captured · face clearly visible" />
+                  <Label styleClass="success-title" text="✓ Photo quality check passed" />
+                  <Hyperlink onAction="#uploadSelfie" text="Retake selfie" />
+               </children>
+            </VBox>
 
-            <Hyperlink text="Upload photo"
-                onAction="#uploadBack"/>
-        </VBox>
+            <VBox spacing="5.0" styleClass="success-box">
+               <children>
+                  <Label styleClass="success-title" text="Ready to submit" />
+                  <Label styleClass="subtitle" text="Readable text, all corners visible and no glare. Identity approval is still required." wrapText="true" />
+               </children>
+            </VBox>
 
-        <VBox spacing="5" styleClass="photo-card">
+            <CheckBox fx:id="consentCheckBox" mnemonicParsing="false" selected="true" text="I consent to an identity check for volunteering." wrapText="true" />
 
-            <Label text="Selfie check" styleClass="card-title"/>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#submitID" text="Submit ID &amp; continue →" />
 
-            <Label fx:id="selfieStatus"
-                text="No selfie uploaded"
-                styleClass="subtitle"/>
+            <Hyperlink text="Can't verify? Contact volunteer support." />
 
-            <Hyperlink text="Upload selfie"
-                onAction="#uploadSelfie"/>
-        </VBox>
+            <Label fx:id="messageLabel" wrapText="true" />
 
-        <VBox spacing="5" styleClass="success-box">
-            <Label text="Before you submit"
-                styleClass="success-title"/>
+         </children>
+      </VBox>
 
-            <Label text="Readable text, all corners visible and no glare. Identity approval is still required."
-                styleClass="subtitle"
-                wrapText="true"/>
-        </VBox>
+      <Region VBox.vgrow="ALWAYS" />
 
-        <CheckBox fx:id="consentCheckBox"
-            text="I consent to an identity check for volunteering."
-            wrapText="true"/>
+      <VBox alignment="CENTER" styleClass="footer">
+         <children>
+            <Region styleClass="waves" />
+            <Hyperlink styleClass="back-link" onAction="#backToAccount" text="← Back to account" />
+         </children>
+      </VBox>
 
-        <Button text="Submit ID &amp; continue →"
-            onAction="#submitID"
-            maxWidth="Infinity"/>
-
-        <Label fx:id="messageLabel" wrapText="true"/>
-
-        <Hyperlink text="Can't verify? Contact volunteer support."/>
-    </VBox>
-
-    <Region VBox.vgrow="ALWAYS"/>
-
-    <VBox alignment="CENTER" styleClass="footer">
-        <Hyperlink text="← Back to account"/>
-    </VBox>
-
+   </children>
 </VBox>

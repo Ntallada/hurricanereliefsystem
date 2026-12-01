@@ -89,6 +89,7 @@ public class HurricaneReliefFacade {
         return true;
     }
 
+<<<<<<< HEAD
     // --- Shelters ---
     public ArrayList<Shelter> getShelters() {
         return shelters != null && shelters.getShelters() != null
@@ -108,3 +109,26 @@ public class HurricaneReliefFacade {
         return null;
     }
 }
+=======
+    public boolean cancelRequest(ReliefRequest request) {
+        if (!(currentUser instanceof Victim) || request == null) {
+            return false;
+        }
+        String owner = currentUser.getFirstName() + " " + currentUser.getLastName();
+        if (!owner.equals(request.getVictimName())) {
+            return false;
+        }
+        String previousStatus = request.getStatus();
+        if ("COMPLETED".equalsIgnoreCase(previousStatus) || "CANCELLED".equalsIgnoreCase(previousStatus)) {
+            return false;
+        }
+        request.updateStatus(request.getUrgencyLevel(), "CANCELLED");
+        if (!DataWriter.saveRequests(requests.getRequests())) {
+            request.updateStatus(request.getUrgencyLevel(), previousStatus);
+            return false;
+        }
+        return true;
+    }
+}
+
+>>>>>>> 7af6854964e309fd490885b7fa2ebc67b17462d6
