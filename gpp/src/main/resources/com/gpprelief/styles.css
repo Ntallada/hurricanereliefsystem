@@ -229,16 +229,16 @@
 .banner-title { -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; }
 .banner-col { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; }
 .icon-circle { -fx-background-color: #E8F2FC; -fx-background-radius: 60; }
-.nav-bar { -fx-background-color: white; -fx-border-color: #E1E9F4; -fx-border-width: 1 0 0 0; }
+.nav-bar { -fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1 0 0 0; -fx-padding: 6 10 6 10; }
 
 .nav-button, .nav-button-selected {
     -fx-background-color: transparent; -fx-text-fill: #15335F; -fx-effect: none;
     -fx-border-color: transparent; -fx-padding: 6 12 6 12;
 }
-.nav-button { -fx-text-fill: #58749B; -fx-font-size: 11px; }
-.nav-button-selected { -fx-background-color: #E1ECFA; -fx-background-radius: 20; -fx-text-fill: #2B63B8; -fx-font-weight: bold; -fx-font-size: 11px; }
+.nav-button { -fx-text-fill: #627D98; -fx-font-size: 11px; -fx-font-weight: normal; -fx-font-family: "System"; }
+.nav-button-selected { -fx-background-color: #EBF3FC; -fx-background-radius: 14; -fx-text-fill: #0B5ED7; -fx-font-weight: bold; -fx-font-size: 11px; -fx-font-family: "System"; }
 .nav-button:hover, .nav-button:pressed, .nav-button:focused { -fx-background-color: transparent; -fx-border-color: transparent; }
-.nav-button-selected:hover, .nav-button-selected:pressed, .nav-button-selected:focused { -fx-background-color: #E1ECFA; -fx-border-color: transparent; }
+.nav-button-selected:hover, .nav-button-selected:pressed, .nav-button-selected:focused { -fx-background-color: #EBF3FC; -fx-border-color: transparent; }
 
 /* ---- Request form ---- */
 .danger-button, .danger-button:pressed, .danger-button:focused { -fx-background-color: #B0373B; }

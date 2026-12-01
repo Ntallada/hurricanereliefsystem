@@ -69,25 +69,13 @@
       </ScrollPane>
       <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
          <children>
-            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goHome" styleClass="nav-button" text="Home">
-               <graphic>
-                  <Label text="🏠" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goHome" styleClass="nav-button" text="Home">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goBack" styleClass="nav-button-selected" text="Requests">
-               <graphic>
-                  <Label text="📄" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goBack" styleClass="nav-button-selected" text="Requests">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
-               <graphic>
-                  <Label text="🏘" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Account">
-               <graphic>
-                  <Label text="👤" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Account">
             </Button>
          </children>
       </HBox>
