@@ -47,6 +47,13 @@
                         <Label fx:id="lbl_urgency" styleClass="card-text" text="Urgency" wrapText="true" />
                      </children>
                   </VBox>
+                     <VBox fx:id="box_eta" spacing="10.0" styleClass="detail-card">
+                     <children>
+                        <Label styleClass="card-heading" text="Volunteer ETA" />
+                        <StackPane fx:id="map_box" minHeight="150.0" prefHeight="150.0" style="-fx-background-color: #E6EEF5; -fx-background-radius: 12;" />
+                        <Label fx:id="lbl_eta" styleClass="card-text" text="Checking your volunteer..." wrapText="true" />
+                     </children>
+                     </VBox>
                   <VBox spacing="6.0" styleClass="info-card">
                      <children>
                         <Label styleClass="card-heading" text="What happens next?" />
