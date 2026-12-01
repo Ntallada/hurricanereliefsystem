@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="950.0" prefWidth="310.0" styleClass="page" stylesheets="@RequestDetails.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.RequestDetailsController">
+   <children>
+      <HBox alignment="CENTER" spacing="10.0" styleClass="header">
+         <children>
+            <ImageView fitWidth="20.0" preserveRatio="true">
+               <image>
+                  <Image url="@menu.png" />
+               </image>
+            </ImageView>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <ImageView fitWidth="30.0" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+
+            <Label styleClass="brand" text="GPP Relief" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <ImageView fitWidth="20.0" preserveRatio="true">
+               <image>
+                  <Image url="@account.png" />
+               </image>
+            </ImageView>
+         </children>
+      </HBox>
+
+      <VBox spacing="12.0" styleClass="content">
+         <children>
+            <Hyperlink onAction="#backToRequests" styleClass="step" text="← NEARBY REQUESTS" />
+
+            <Label styleClass="title" text="Groceries for a neighbor" />
+
+            <Label styleClass="subtitle" text="Supply delivery · Request #1048" />
+
+            <HBox spacing="8.0">
+               <children>
+                  <Label styleClass="open-badge" text="Open request" />
+                  <Label styleClass="match-badge" text="✓ Matches your SUV" />
+               </children>
+            </HBox>
+
+            <VBox spacing="8.0" styleClass="card">
+               <children>
+                  <Label styleClass="card-title" text="A little help with essentials" />
+
+                  <Label styleClass="subtitle" text="Maya needs two bags of groceries delivered from the relief pickup point. No heavy lifting required." wrapText="true" />
+
+                  <HBox spacing="15.0">
+                     <children>
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="field-label" text="45–60 min" />
+                              <Label styleClass="subtitle" text="Estimated total time" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="field-label" text="2.4 mi" />
+                              <Label styleClass="subtitle" text="From pickup to drop-off" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <Label styleClass="blue-text" text="Needed today by 10:45 AM" />
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" styleClass="card">
+               <children>
+                  <Label styleClass="card-title" text="Your stops" />
+
+                  <Label styleClass="field-label" text="1  Collect supplies" />
+
+                  <Label styleClass="subtitle" text="Community Center · Downtown Columbia" wrapText="true" />
+
+                  <Label styleClass="field-label" text="2  Deliver groceries" />
+
+                  <Label styleClass="subtitle" text="Oak Street area · Columbia, SC 29201" wrapText="true" />
+
+                  <Label styleClass="helper-text" text="Exact addresses unlock after you accept." wrapText="true" />
+               </children>
+            </VBox>
+
+            <VBox spacing="5.0" styleClass="card">
+               <children>
+                  <Label styleClass="card-title" text="What you'll need to do" />
+
+                  <Label styleClass="subtitle" text="• Collect 2 labeled grocery bags." wrapText="true" />
+
+                  <Label styleClass="subtitle" text="• Keep chilled items together." wrapText="true" />
+
+                  <Label styleClass="subtitle" text="• Meet the recipient at the front door." wrapText="true" />
+
+                  <Label styleClass="subtitle" text="• Confirm the handoff before completing." wrapText="true" />
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" styleClass="info-box">
+               <children>
+                  <Label styleClass="blue-text" text="Ready to commit?" />
+
+                  <Label styleClass="subtitle" text="Accept only if you can arrive on time. Your first name and ETA will be shared with the recipient." wrapText="true" />
+               </children>
+            </VBox>
+
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acceptRequest" text="Accept request →" />
+
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#backToRequests" styleClass="secondary-button" text="Back to requests" />
+
+         </children>
+      </VBox>
+
+      <Region VBox.vgrow="ALWAYS" />
+
+      <VBox styleClass="footer">
+         <children>
+            <Region styleClass="waves" />
+
+            <HBox alignment="CENTER" styleClass="navigation">
+               <children>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Home" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@home-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#backToRequests" styleClass="active-nav" text="Requests" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@requests-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Shelters" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@shelters-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openProfile" styleClass="nav-button" text="Account" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <ImageView fitWidth="40.0" preserveRatio="true">
+                           <image>
+                              <Image url="@account-nav.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>

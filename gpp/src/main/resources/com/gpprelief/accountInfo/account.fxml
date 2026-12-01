@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane prefWidth="360" prefHeight="946"
+           minWidth="360" minHeight="946"
+           maxWidth="-Infinity" maxHeight="-Infinity"
+           styleClass="root-pane" stylesheets="@account.css"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- Rounded frame corners like Figma. Delete this clip block if you don't want them. -->
+    <clip>
+        <Rectangle width="360" height="946" arcWidth="48" arcHeight="48"/>
+    </clip>
+
+    <VBox fillWidth="true" spacing="0" StackPane.alignment="TOP_CENTER">
+
+        <HBox alignment="CENTER" styleClass="header" prefHeight="84" minHeight="84" maxHeight="84">
+            <padding>
+                <Insets left="24" right="24"/>
+            </padding>
+
+        
+            <SVGPath content="M0,1 L18,1 M0,9 L18,9 M0,17 L18,17" styleClass="icon"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER" spacing="10">
+                <Region prefWidth="34" prefHeight="38" minWidth="34" minHeight="38"/>
+                <Label text="GPP Relief" styleClass="header-title"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <SVGPath content="M9,1 A4,4 0 1 1 8.9,1 Z M1.5,19 C1.5,11.5 16.5,11.5 16.5,19" styleClass="icon"/>
+        </HBox>
+
+        <VBox styleClass="content" spacing="0" prefHeight="792" minHeight="792" maxHeight="792">
+            <padding>
+                <Insets top="20" right="24" bottom="0" left="24"/>
+            </padding>
+
+            <Label text="YOUR ACCOUNT" styleClass="eyebrow-label"/>
+
+            <Label text="Hi, [name]!" styleClass="greeting-label">
+                <VBox.margin><Insets top="6"/></VBox.margin>
+            </Label>
+
+            <Label text="Manage your account and the people you care for." styleClass="subtitle-label">
+                <VBox.margin><Insets top="6"/></VBox.margin>
+            </Label>
+
+            <VBox styleClass="card" spacing="0" prefHeight="104" minHeight="104" maxHeight="104">
+                <padding>
+                    <Insets top="20" right="20" bottom="14" left="20"/>
+                </padding>
+                <VBox.margin><Insets top="16"/></VBox.margin>
+
+                <Label text="[name]" styleClass="profile-name"/>
+                <Label text="[email]" styleClass="profile-email">
+                    <VBox.margin><Insets top="8"/></VBox.margin>
+                </Label>
+                <Label text="Customer account · 4 people in household" styleClass="profile-badge">
+                    <VBox.margin><Insets top="10"/></VBox.margin>
+                </Label>
+            </VBox>
+
+            <VBox styleClass="card, menu-row" spacing="0" prefHeight="69" minHeight="69" maxHeight="69">
+                <padding>
+                    <Insets top="15" right="16" bottom="12" left="16"/>
+                </padding>
+                <VBox.margin><Insets top="16"/></VBox.margin>
+
+                <Label text="Personal details  ›" styleClass="row-title"/>
+                <Label text="Update your name, email and phone number." styleClass="row-desc">
+                    <VBox.margin><Insets top="6"/></VBox.margin>
+                </Label>
+            </VBox>
+
+            <VBox styleClass="card, menu-row" spacing="0" prefHeight="69" minHeight="69" maxHeight="69">
+                <padding>
+                    <Insets top="15" right="16" bottom="12" left="16"/>
+                </padding>
+                <VBox.margin><Insets top="12"/></VBox.margin>
+
+                <Label text="Family members  ›" styleClass="row-title"/>
+                <Label text="Review and manage your registered household." styleClass="row-desc">
+                    <VBox.margin><Insets top="6"/></VBox.margin>
+                </Label>
+            </VBox>
+
+            <VBox styleClass="card, menu-row" spacing="0" prefHeight="69" minHeight="69" maxHeight="69">
+                <padding>
+                    <Insets top="15" right="16" bottom="12" left="16"/>
+                </padding>
+                <VBox.margin><Insets top="12"/></VBox.margin>
+
+                <Label text="Change password  ›" styleClass="row-title"/>
+                <Label text="Keep your account secure." styleClass="row-desc">
+                    <VBox.margin><Insets top="6"/></VBox.margin>
+                </Label>
+            </VBox>
+
+            <Button text="Register family member" maxWidth="Infinity"
+                    prefHeight="44" minHeight="44" styleClass="primary-button">
+                <VBox.margin><Insets top="15"/></VBox.margin>
+            </Button>
+
+            <VBox styleClass="privacy-card" spacing="0" prefHeight="88" minHeight="88" maxHeight="88">
+                <padding>
+                    <Insets top="16" right="16" bottom="12" left="16"/>
+                </padding>
+                <VBox.margin><Insets top="14"/></VBox.margin>
+
+                <Label text="Your family's privacy matters" styleClass="privacy-title"/>
+                <Label text="Household information is only shared when it is needed to coordinate your support."
+                       styleClass="privacy-body" wrapText="true">
+                    <VBox.margin><Insets top="6"/></VBox.margin>
+                </Label>
+            </VBox>
+        </VBox>
+
+        <HBox alignment="CENTER" styleClass="bottom-nav" prefHeight="70" minHeight="70" maxHeight="70">
+            <padding>
+                <Insets left="12" right="12"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane prefWidth="48" prefHeight="28" minHeight="28">
+                    <SVGPath content="M1,9 L9,2 L17,9 L17,18 L1,18 Z M6,18 L6,12 L12,12 L12,18" styleClass="nav-icon"/>
+                </StackPane>
+                <Label text="Home" styleClass="nav-label"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane prefWidth="48" prefHeight="28" minHeight="28">
+                    <SVGPath content="M2,1 L12,1 L16,5 L16,19 L2,19 Z M5,9 L13,9 M5,13 L13,13" styleClass="nav-icon"/>
+                </StackPane>
+                <Label text="Requests" styleClass="nav-label"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane prefWidth="48" prefHeight="28" minHeight="28">
+                    <SVGPath content="M1,9 L9,2 L17,9 L17,18 L1,18 Z M7,18 L7,13 L11,13 L11,18" styleClass="nav-icon"/>
+                </StackPane>
+                <Label text="Shelters" styleClass="nav-label"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <StackPane prefWidth="48" prefHeight="28" minHeight="28" styleClass="nav-pill-active">
+                    <SVGPath content="M9,1 A4,4 0 1 1 8.9,1 Z M1.5,19 C1.5,11.5 16.5,11.5 16.5,19" styleClass="nav-icon-active"/>
+                </StackPane>
+                <Label text="Account" styleClass="nav-label-active"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <SVGPath content="M0,14 C70,-2 140,24 210,10 C270,-1 320,8 360,2 L360,30 L0,30 Z"
+             styleClass="wave-back" StackPane.alignment="BOTTOM_CENTER"
+             mouseTransparent="true">
+        <StackPane.margin><Insets bottom="70"/></StackPane.margin>
+    </SVGPath>
+    <SVGPath content="M0,22 C60,10 130,28 200,20 C260,13 320,24 360,16 L360,30 L0,30 Z"
+             styleClass="wave-front" StackPane.alignment="BOTTOM_CENTER"
+             mouseTransparent="true">
+        <StackPane.margin><Insets bottom="70"/></StackPane.margin>
+    </SVGPath>
+</StackPane>
