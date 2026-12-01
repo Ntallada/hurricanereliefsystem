@@ -10,11 +10,20 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<<<<<<< HEAD
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="940.0" minWidth="430.0" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #202020;" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+=======
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="940.0" prefWidth="430.0" style="-fx-background-color: #202020;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
+>>>>>>> 76ce52e2e3d5b7f4fa79c76c93f697d244ed8dfc
    <children>
       <AnchorPane layoutX="20.0" layoutY="45.0" prefHeight="850.0" prefWidth="390.0" style="-fx-background-color: #F3F7FD; -fx-background-radius: 28;" styleClass="login-root" stylesheets="@styles.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
+<<<<<<< HEAD
             <VBox alignment="TOP_CENTER" layoutX="15.0" layoutY="18.0" spacing="12.0" style="-fx-background-color: transparent;" styleClass="login-root" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+=======
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#5b9be8" height="75.0" layoutY="755.0" stroke="TRANSPARENT" strokeType="INSIDE" width="390.0" />
+            <VBox alignment="TOP_CENTER" layoutX="15.0" layoutY="18.0" prefHeight="810.0" prefWidth="360.0" spacing="12.0" style="-fx-background-color: transparent;">
+>>>>>>> 76ce52e2e3d5b7f4fa79c76c93f697d244ed8dfc
                <children>
                   <HBox alignment="CENTER" prefHeight="55.0" prefWidth="360.0" spacing="10.0" styleClass="header" stylesheets="@styles.css">
                      <children>

@@ -17,8 +17,12 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+<<<<<<< HEAD
         scene = new Scene(loadFXML("signup"), 390, 820);
         stage.setTitle("GPP Relief - signup");
+=======
+        scene = new Scene(loadFXML("home"), 640, 480);
+>>>>>>> 76ce52e2e3d5b7f4fa79c76c93f697d244ed8dfc
         stage.setScene(scene);
         stage.show();
     }
