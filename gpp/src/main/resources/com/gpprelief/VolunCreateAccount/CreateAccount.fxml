@@ -57,7 +57,7 @@
       <Region VBox.vgrow="ALWAYS" />
       <VBox alignment="CENTER" styleClass="footer">
          <children>
-            <Hyperlink text="Already have an account? Log in" />
+            <Hyperlink onAction="#goToLogin" text="Already have an account? Log in" />
          </children>
       </VBox>
    </children>

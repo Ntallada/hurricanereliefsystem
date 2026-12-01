@@ -1,0 +1,91 @@
+.root-pane {
+    -fx-background-color: #f6f8ff;
+    -fx-font-family: "System";
+}
+
+/* Header */
+.header {
+    -fx-background-color: #eef3fd;
+    -fx-border-color: transparent transparent #e1e9f8 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.header-title { -fx-text-fill: #12203f; -fx-font-size: 17px; -fx-font-weight: bold; }
+
+/* Shared outline icon style (header icons) */
+.icon {
+    -fx-fill: transparent;
+    -fx-stroke: #12203f;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* Content area */
+.content { -fx-background-color: #f6f8ff; }
+
+.eyebrow-label  { -fx-text-fill: #1f5fd6; -fx-font-size: 9px; -fx-font-weight: bold; }
+.greeting-label { -fx-text-fill: #12203f; -fx-font-size: 26px; -fx-font-weight: bold; }
+.subtitle-label { -fx-text-fill: #5a6b8c; -fx-font-size: 12px; }
+
+/* Cards */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #e1e9f8;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+}
+.profile-name  { -fx-text-fill: #12203f; -fx-font-size: 20px; -fx-font-weight: bold; }
+.profile-email { -fx-text-fill: #5a6b8c; -fx-font-size: 12px; }
+.profile-badge { -fx-text-fill: #1f5fd6; -fx-font-size: 10px; -fx-font-weight: bold; }
+
+.menu-row { -fx-cursor: hand; }
+.row-title { -fx-text-fill: #12203f; -fx-font-size: 14px; -fx-font-weight: bold; }
+.row-desc  { -fx-text-fill: #5a6b8c; -fx-font-size: 11px; }
+
+/* Primary button */
+.primary-button {
+    -fx-background-color: linear-gradient(to bottom, #3a72d8, #1a3a75);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-cursor: hand;
+}
+
+/* Privacy card */
+.privacy-card {
+    -fx-background-color: #eaf1ff;
+    -fx-background-radius: 14;
+}
+.privacy-title { -fx-text-fill: #12203f; -fx-font-size: 12px; -fx-font-weight: bold; }
+.privacy-body  { -fx-text-fill: #5a6b8c; -fx-font-size: 11px; }
+
+/* Bottom nav */
+.bottom-nav { -fx-background-color: white; }
+
+.nav-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #5a6b8c;
+    -fx-stroke-width: 1.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.nav-label { -fx-text-fill: #5a6b8c; -fx-font-size: 9px; }
+
+.nav-pill-active {
+    -fx-background-color: #dce8fb;
+    -fx-background-radius: 14;
+}
+.nav-icon-active {
+    -fx-fill: transparent;
+    -fx-stroke: #1f5fd6;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.nav-label-active { -fx-text-fill: #1f5fd6; -fx-font-size: 9px; -fx-font-weight: bold; }
+
+/* Wave */
+.wave-back  { -fx-fill: #d4ebfc; }
+.wave-front { -fx-fill: #a5d3f6; }

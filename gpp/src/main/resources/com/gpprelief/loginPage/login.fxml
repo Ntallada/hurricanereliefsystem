@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane prefWidth="360" prefHeight="946"
+           minWidth="360" minHeight="946"
+           maxWidth="-Infinity" maxHeight="-Infinity"
+           styleClass="root-pane" stylesheets="@login.css"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1">
+
+    <clip>
+        <Rectangle width="360" height="946" arcWidth="48" arcHeight="48"/>
+    </clip>
+
+    <VBox alignment="TOP_CENTER" fillWidth="true" spacing="0"
+          StackPane.alignment="TOP_CENTER">
+
+        <VBox alignment="TOP_CENTER" spacing="24" prefHeight="160" minHeight="160">
+            <padding>
+                <Insets top="16"/>
+            </padding>
+            <VBox.margin>
+                <Insets top="20"/>
+            </VBox.margin>
+
+
+            <Region prefWidth="85" prefHeight="82" minHeight="82" maxHeight="82"/>
+
+            <Label text="GPP Relief" styleClass="title-label"/>
+        </VBox>
+
+        <VBox alignment="TOP_CENTER" spacing="7" prefHeight="138" minHeight="138">
+            <padding>
+                <Insets top="5"/>
+            </padding>
+            <VBox.margin>
+                <Insets top="35"/>
+            </VBox.margin>
+
+            <Label text="TOGETHER, THROUGH IT ALL" styleClass="eyebrow-label"/>
+            <Label text="Help when&#10;you need it." styleClass="headline-label"
+                   textAlignment="CENTER" wrapText="true"/>
+            <Label text="Request relief, find nearby shelters and stay connected to your community."
+                   styleClass="subtitle-label" textAlignment="CENTER"
+                   wrapText="true" maxWidth="250"/>
+        </VBox>
+
+        <VBox styleClass="login-card" alignment="TOP_LEFT" spacing="0"
+              prefWidth="307" maxWidth="307" prefHeight="336" minHeight="336" maxHeight="336">
+            <padding>
+                <Insets top="19" right="19" bottom="17" left="19"/>
+            </padding>
+            <VBox.margin>
+                <Insets top="39"/>
+            </VBox.margin>
+
+            <Label text="Welcome to GPP Relief" styleClass="card-title"/>
+
+            <Label text="Log in to access your support and updates." styleClass="card-subtitle">
+                <VBox.margin><Insets top="6"/></VBox.margin>
+            </Label>
+
+            <Label text="Email address" styleClass="field-label">
+                <VBox.margin><Insets top="20"/></VBox.margin>
+            </Label>
+            <TextField fx:id="emailField" promptText="you@example.com" prefHeight="42" minHeight="42">
+                <VBox.margin><Insets top="8"/></VBox.margin>
+            </TextField>
+
+            <Label text="Password" styleClass="field-label">
+                <VBox.margin><Insets top="19"/></VBox.margin>
+            </Label>
+            <PasswordField fx:id="passwordField" promptText="Enter your password" prefHeight="42" minHeight="42">
+                <VBox.margin><Insets top="8"/></VBox.margin>
+            </PasswordField>
+
+            <HBox alignment="CENTER_RIGHT">
+                <VBox.margin><Insets top="17"/></VBox.margin>
+                <Hyperlink text="Forgot password?"/>
+            </HBox>
+
+            <Button text="Log in  →" maxWidth="Infinity" prefHeight="44" minHeight="44"
+                    styleClass="primary-button">
+                <VBox.margin><Insets top="21"/></VBox.margin>
+            </Button>
+        </VBox>
+
+        <VBox alignment="TOP_CENTER" spacing="12" prefHeight="112" minHeight="112">
+            <padding>
+                <Insets top="1"/>
+            </padding>
+            <VBox.margin>
+                <Insets top="39"/>
+            </VBox.margin>
+
+            <Label text="New here? Let's get you started." styleClass="newhere-label"/>
+            <Button text="Create an account" prefWidth="307" maxWidth="307"
+                    prefHeight="46" minHeight="46" styleClass="secondary-button"/>
+            <Label text="In immediate danger? Contact your local emergency services."
+                   styleClass="footer-label" textAlignment="CENTER"
+                   wrapText="true" maxWidth="220"/>
+        </VBox>
+    </VBox>
+
+    <SVGPath content="M0,14 C70,-2 140,24 210,10 C270,-1 320,8 360,2 L360,30 L0,30 Z"
+             styleClass="wave-back" StackPane.alignment="BOTTOM_CENTER"
+             mouseTransparent="true"/>
+    <SVGPath content="M0,22 C60,10 130,28 200,20 C260,13 320,24 360,16 L360,30 L0,30 Z"
+             styleClass="wave-front" StackPane.alignment="BOTTOM_CENTER"
+             mouseTransparent="true"/>
+</StackPane>
