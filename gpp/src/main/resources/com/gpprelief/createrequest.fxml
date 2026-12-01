@@ -106,9 +106,9 @@
             </Button>
             <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#discard" styleClass="nav-button-selected" text="Requests">
             </Button>
-            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goShelters" text="Shelters">
             </Button>
-            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Account">
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goAccount" text="Account">
             </Button>
          </children>
       </HBox>
