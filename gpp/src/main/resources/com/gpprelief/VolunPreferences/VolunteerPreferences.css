@@ -106,5 +106,6 @@
 
 .hyperlink {
     -fx-text-fill: #006BD6;
-    -fx-font-size: 10px;
+    -fx-font-size: 11px;
+    -fx-padding: 10px;
 }

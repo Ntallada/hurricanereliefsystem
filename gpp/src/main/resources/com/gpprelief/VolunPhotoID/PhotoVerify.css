@@ -119,8 +119,7 @@
 .hyperlink {
     -fx-text-fill: #006BD6;
     -fx-font-size: 11px;
-    -fx-padding: 0;
-    -fx-border-color: transparent;
+    -fx-padding: 10px;
 }
 
 .footer {
