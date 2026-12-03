@@ -8,32 +8,32 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="850.0" prefWidth="390.0" styleClass="app-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="850.0" prefWidth="390.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.AccountOverviewController">
    <children>
-      <HBox alignment="CENTER" prefHeight="70.0" spacing="10.0" styleClass="top-bar">
+      <HBox alignment="CENTER" prefHeight="80.0" spacing="8.0" styleClass="header">
          <padding>
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" styleClass="top-icon" text="☰" />
+            <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label styleClass="brand-dark" text="GPP Relief" />
+            <Label styleClass="brand" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" styleClass="top-icon" text="👤" />
+            <Button mnemonicParsing="false" styleClass="icon-button" text="👤" />
          </children>
       </HBox>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll" VBox.vgrow="ALWAYS">
          <content>
-            <VBox spacing="10.0">
+            <VBox spacing="14.0">
                <padding>
-                  <Insets bottom="20.0" left="24.0" right="24.0" top="16.0" />
+                  <Insets bottom="24.0" left="20.0" right="20.0" top="20.0" />
                </padding>
                <children>
                   <VBox spacing="4.0">
                      <children>
-                        <Label styleClass="eyebrow" text="YOUR ACCOUNT" />
-                        <Label styleClass="page-title" text="Hi, Alex Perez!" />
-                        <Label styleClass="page-subtitle" text="Manage your account and the people you care for." wrapText="true" />
+                        <Label styleClass="back-link" text="YOUR ACCOUNT" />
+                        <Label styleClass="title" text="Hi, Alex Perez!" />
+                        <Label styleClass="subtitle" text="Manage your account and the people you care for." wrapText="true" />
                      </children>
                   </VBox>
                   <VBox spacing="4.0" styleClass="card">
@@ -43,7 +43,7 @@
                         <Label styleClass="count-link" text="Customer account · 4 people in household" wrapText="true" />
                      </children>
                   </VBox>
-                  <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="menu-row">
+                  <HBox alignment="CENTER_LEFT" onMouseClicked="#goPersonalDetails" spacing="8.0" styleClass="menu-row">
                      <children>
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
@@ -54,7 +54,7 @@
                         <Label styleClass="chevron" text="›" />
                      </children>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="menu-row">
+                  <HBox alignment="CENTER_LEFT" onMouseClicked="#goFamilyMembers" spacing="8.0" styleClass="menu-row">
                      <children>
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
@@ -65,7 +65,7 @@
                         <Label styleClass="chevron" text="›" />
                      </children>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="menu-row">
+                  <HBox alignment="CENTER_LEFT" onMouseClicked="#goChangePassword" spacing="8.0" styleClass="menu-row">
                      <children>
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
@@ -76,7 +76,7 @@
                         <Label styleClass="chevron" text="›" />
                      </children>
                   </HBox>
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Register family member" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goRegisterFamilyMember" text="Register family member" />
                   <VBox spacing="4.0" styleClass="info-box">
                      <children>
                         <Label styleClass="info-title" text="Your family's privacy matters" />
@@ -89,17 +89,17 @@
       </ScrollPane>
       <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
          <children>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Home">
+            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goHome" styleClass="nav-button" text="Home">
                <graphic>
                   <Label text="🏠" />
                </graphic>
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Requests">
+            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goRequests" styleClass="nav-button" text="Requests">
                <graphic>
                   <Label text="📄" />
                </graphic>
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
+            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goShelters" styleClass="nav-button" text="Shelters">
                <graphic>
                   <Label text="🏘" />
                </graphic>
