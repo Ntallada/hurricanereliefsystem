@@ -8,21 +8,21 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="850.0" prefWidth="390.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="850.0" prefWidth="390.0" styleClass="app-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox alignment="CENTER" prefHeight="70.0" spacing="10.0">
+      <HBox alignment="CENTER" prefHeight="70.0" spacing="10.0" styleClass="top-bar">
          <padding>
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label styleClass="title" text="GPP Relief" />
+            <Label styleClass="brand-dark" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" styleClass="icon-button" text="👤" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="👤" />
          </children>
       </HBox>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll" VBox.vgrow="ALWAYS">
          <content>
             <VBox spacing="10.0">
                <padding>
@@ -31,56 +31,56 @@
                <children>
                   <VBox spacing="4.0">
                      <children>
-                        <Label styleClass="back-link" text="YOUR ACCOUNT" />
-                        <Label styleClass="title" text="Hi, Alex Perez!" />
-                        <Label styleClass="subtitle" text="Manage your account and the people you care for." wrapText="true" />
+                        <Label styleClass="eyebrow" text="YOUR ACCOUNT" />
+                        <Label styleClass="page-title" text="Hi, Alex Perez!" />
+                        <Label styleClass="page-subtitle" text="Manage your account and the people you care for." wrapText="true" />
                      </children>
                   </VBox>
-                  <VBox spacing="4.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 16;">
+                  <VBox spacing="4.0" styleClass="card">
                      <children>
-                        <Label styleClass="title" text="Alex Perez" />
-                        <Label styleClass="small-text" text="alex@example.com" />
-                        <Label style="-fx-font-weight: bold;" styleClass="back-link" text="Customer account · 4 people in household" wrapText="true" />
+                        <Label styleClass="profile-name" text="Alex Perez" />
+                        <Label styleClass="member-meta" text="alex@example.com" />
+                        <Label styleClass="count-link" text="Customer account · 4 people in household" wrapText="true" />
                      </children>
                   </VBox>
-                  <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 14 16 14 16; -fx-cursor: hand;">
+                  <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="menu-row">
                      <children>
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label styleClass="field-label" text="Personal details" />
-                              <Label styleClass="small-text" text="Update your name, email, and phone number." wrapText="true" />
+                              <Label styleClass="menu-title" text="Personal details" />
+                              <Label styleClass="menu-desc" text="Update your name, email, and phone number." wrapText="true" />
                            </children>
                         </VBox>
-                        <Label styleClass="subtitle" text="›" />
+                        <Label styleClass="chevron" text="›" />
                      </children>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 14 16 14 16; -fx-cursor: hand;">
+                  <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="menu-row">
                      <children>
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label styleClass="field-label" text="Family members" />
-                              <Label styleClass="small-text" text="Review and manage your registered household." wrapText="true" />
+                              <Label styleClass="menu-title" text="Family members" />
+                              <Label styleClass="menu-desc" text="Review and manage your registered household." wrapText="true" />
                            </children>
                         </VBox>
-                        <Label styleClass="subtitle" text="›" />
+                        <Label styleClass="chevron" text="›" />
                      </children>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 14 16 14 16; -fx-cursor: hand;">
+                  <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="menu-row">
                      <children>
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label styleClass="field-label" text="Change password" />
-                              <Label styleClass="small-text" text="Keep your account secure." wrapText="true" />
+                              <Label styleClass="menu-title" text="Change password" />
+                              <Label styleClass="menu-desc" text="Keep your account secure." wrapText="true" />
                            </children>
                         </VBox>
-                        <Label styleClass="subtitle" text="›" />
+                        <Label styleClass="chevron" text="›" />
                      </children>
                   </HBox>
                   <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Register family member" />
-                  <VBox spacing="4.0" styleClass="input">
+                  <VBox spacing="4.0" styleClass="info-box">
                      <children>
-                        <Label styleClass="field-label" text="Your family's privacy matters" />
-                        <Label styleClass="small-text" text="Household information is only shared when it is needed to coordinate your support." wrapText="true" />
+                        <Label styleClass="info-title" text="Your family's privacy matters" />
+                        <Label styleClass="info-text" text="Household information is only shared when it is needed to coordinate your support." wrapText="true" />
                      </children>
                   </VBox>
                </children>
