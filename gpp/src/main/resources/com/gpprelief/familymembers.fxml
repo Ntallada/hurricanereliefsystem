@@ -5,105 +5,92 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-   <top>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="8.0" styleClass="header" BorderPane.alignment="CENTER">
+<VBox prefHeight="850.0" prefWidth="390.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <HBox alignment="CENTER" prefHeight="80.0" spacing="8.0" styleClass="header">
          <padding>
-            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" style="-fx-background-color: transparent;; -fx-text-fill: white;; -fx-font-size: 20px;; -fx-effect: null;; -fx-padding: 4 10 4 10;;" text="☰" />
-            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
+            <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="brand" text="GPP Relief" />
-            <Region layoutX="78.0" layoutY="20.0" prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Button layoutX="30.0" layoutY="41.0" mnemonicParsing="false" style="-fx-background-color: transparent;; -fx-text-fill: white;; -fx-font-size: 20px;; -fx-effect: null;; -fx-padding: 4 10 4 10;;" text="👤" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" styleClass="icon-button" text="👤" />
          </children>
       </HBox>
-   </top>
-   <center>
-      <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F7FAFF;" BorderPane.alignment="CENTER">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll" VBox.vgrow="ALWAYS">
          <content>
-            <VBox alignment="TOP_CENTER">
+            <VBox spacing="14.0">
                <padding>
-                  <Insets bottom="30.0" left="20.0" right="20.0" top="24.0" />
+                  <Insets bottom="24.0" left="20.0" right="20.0" top="20.0" />
                </padding>
                <children>
-                  <VBox maxWidth="520.0" spacing="14.0">
+                  <Hyperlink styleClass="back-link" text="‹ My account" />
+                  <VBox spacing="4.0">
                      <children>
-                        <VBox spacing="4.0">
-                           <children>
-                              <Hyperlink styleClass="back-link" text="‹ My account" />
-                              <Label styleClass="back-link" text="YOUR HOUSEHOLD" />
-                              <Label styleClass="title" text="Family members" />
-                              <Label styleClass="subtitle" text="Keep the people you request support for together." wrapText="true" />
-                              <Label style="-fx-font-weight: bold;" styleClass="back-link" text="3 registered members" />
-                              <VBox spacing="4.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 16;">
-                                 <children>
-                                    <Label styleClass="field-label" text="Alex Perez" />
-                                    <Label styleClass="small-text" text="You · Account holder" />
-                                 </children>
-                              </VBox>
-                              <VBox spacing="4.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 16;">
-                                 <children>
-                                    <Label styleClass="field-label" text="Jamie Perez" />
-                                    <Label styleClass="small-text" text="Partner · North District" />
-                                 </children>
-                              </VBox>
-                              <VBox spacing="4.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 16;">
-                                 <children>
-                                    <Label styleClass="field-label" text="Sam Perez" />
-                                    <Label styleClass="small-text" text="Child · North District" />
-                                 </children>
-                              </VBox>
-                              <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Register family member" />
-                              <VBox spacing="4.0" styleClass="input">
-                                 <children>
-                                    <Label styleClass="field-label" text="Only add people with permission" />
-                                    <Label layoutX="23.0" layoutY="21.0" styleClass="small-text" text="For children, a parent or legal guardian should manage their details." wrapText="true" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </VBox>
+                        <Label styleClass="back-link" text="YOUR HOUSEHOLD" />
+                        <Label styleClass="title" text="Family members" />
+                        <Label styleClass="subtitle" text="Keep the people you request support for together." wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Label styleClass="count-link" text="3 registered members" />
+                  <VBox spacing="4.0" styleClass="card">
+                     <children>
+                        <Label styleClass="member-name" text="Alex Perez" />
+                        <Label styleClass="member-meta" text="You · Account holder" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" styleClass="card">
+                     <children>
+                        <Label styleClass="member-name" text="Jamie Perez" />
+                        <Label styleClass="member-meta" text="Partner · North District" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" styleClass="card">
+                     <children>
+                        <Label styleClass="member-name" text="Sam Perez" />
+                        <Label styleClass="member-meta" text="Child · North District" />
+                     </children>
+                  </VBox>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Register family member" />
+                  <VBox spacing="4.0" styleClass="input">
+                     <children>
+                        <Label styleClass="field-label" text="Only add people with permission" />
+                        <Label styleClass="small-text" text="For children, a parent or legal guardian should manage their details." wrapText="true" />
                      </children>
                   </VBox>
                </children>
             </VBox>
          </content>
       </ScrollPane>
-   </center>
-   <bottom>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: white; -fx-padding: 8 0 8 0; -fx-border-color: #CD5D6E9 transparent transparent transparent;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
          <children>
-            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="small-text" text="🏠" />
-                  <Label styleClass="small-text" text="Home" />
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="10.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="small-text" text="📄" />
-                  <Label styleClass="small-text" text="Requests" />
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="980.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="small-text" text="🏠" />
-                  <Label styleClass="small-text" text="Shelters" />
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="980.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="back-link" text="👤" />
-                  <Label styleClass="back-link" text="Account" />
-               </children>
-            </VBox>
+            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Home">
+               <graphic>
+                  <Label text="🏠" />
+               </graphic>
+            </Button>
+            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Requests">
+               <graphic>
+                  <Label text="📄" />
+               </graphic>
+            </Button>
+            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
+               <graphic>
+                  <Label text="🏘" />
+               </graphic>
+            </Button>
+            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button-selected" text="Account">
+               <graphic>
+                  <Label text="👤" />
+               </graphic>
+            </Button>
          </children>
       </HBox>
-   </bottom>
-</BorderPane>
+   </children>
+</VBox>
