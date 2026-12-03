@@ -39,8 +39,6 @@
          <children>
 
             <!-- Screen 1: Map -->
-            <WebView fx:id="webView" />
-
             <ScrollPane fx:id="mapOverviewPane" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
                <content>
                   <VBox spacing="14.0">
@@ -66,6 +64,7 @@
                            <children>
                               <Pane fx:id="mapContainer" prefHeight="190.0" styleClass="map-box">
                                  <children>
+                                    <WebView fx:id="shelterMapWebView" prefHeight="190.0" prefWidth="335.0" />
                                     <Pane fx:id="mapCanvas" prefHeight="190.0" prefWidth="335.0">
                                        <children>
                                           <Label layoutX="24.0" layoutY="24.0" styleClass="muted-text" text="Oak Park" />
