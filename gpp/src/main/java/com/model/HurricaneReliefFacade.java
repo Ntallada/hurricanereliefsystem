@@ -127,5 +127,27 @@ public class HurricaneReliefFacade {
         }
         return true;
     }
+    
+    // a volunteer picks up an open request that nobody has taken yet
+    public boolean acceptRequest(ReliefRequest request) {
+        if (!(currentUser instanceof Volunteer) || request == null) {
+            return false;
+        }
+        String previousStatus = request.getStatus();
+        if ("COMPLETED".equalsIgnoreCase(previousStatus) || "CANCELLED".equalsIgnoreCase(previousStatus)) {
+            return false;
+        }
+        if (request.getVolunteerId() != null) {
+            return false;   // somebody already has it
+        }
+        request.assignVolunteer(currentUser.getId());
+        request.updateStatus(request.getUrgencyLevel(), "ASSIGNED");
+        if (!DataWriter.saveRequests(requests.getRequests())) {
+            request.assignVolunteer(null);
+            request.updateStatus(request.getUrgencyLevel(), previousStatus);
+            return false;
+        }
+        return true;
+    }
 }
 

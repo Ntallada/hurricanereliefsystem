@@ -36,8 +36,8 @@
                         <Label style="-fx-font-size: 32px; -fx-text-fill: #2B63B8;" text="✔" />
                      </children>
                   </StackPane>
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="title" text="Your request is submitted" textAlignment="CENTER" wrapText="true" />
-                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="subtitle" text="We've received your details. A relief coordinator will review your request." textAlignment="CENTER" wrapText="true" />
+                  <Label fx:id="lbl_title" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="title" text="Your request is submitted" textAlignment="CENTER" wrapText="true" />
+                  <Label fx:id="lbl_subtitle" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="subtitle" text="We've received your details. A relief coordinator will review your request." textAlignment="CENTER" wrapText="true" />
                   <VBox spacing="12.0" styleClass="detail-card">
                      <children>
                         <Label fx:id="lbl_aid" styleClass="card-heading" text="Aid type" wrapText="true" />
@@ -60,6 +60,7 @@
                         <Label styleClass="card-text" text="A coordinator will match you with a relief team. You can check the latest status in Requests." wrapText="true" />
                      </children>
                   </VBox>
+                  <Button fx:id="btn_accept" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#acceptRequest" text="Accept this request" />
                   <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goBack" styleClass="outline-button" text="Back to requests" />
                   <Button fx:id="btn_cancel" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cancelRequest" styleClass="danger-button" text="Cancel request" />
                   <Label styleClass="small-text" text="In immediate danger? Contact local emergency services. This request is not an emergency call." wrapText="true" />
