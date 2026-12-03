@@ -708,7 +708,7 @@ public class SheltersController {
     @FXML
     private void goToHome() {
         try {
-            App.setRoot("home");
+            App.setRoot("welcome");   // switch to the real home page when it exists
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -717,7 +717,7 @@ public class SheltersController {
     @FXML
     private void goToRequests() {
         try {
-            App.setRoot("requests");
+            App.setRoot("request");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -726,7 +726,7 @@ public class SheltersController {
     @FXML
     private void goToAccount() {
         try {
-            App.setRoot("account");
+            App.setRoot("welcome");   // switch to the real account page when it exists
         } catch (Exception e) {
             e.printStackTrace();
         }
