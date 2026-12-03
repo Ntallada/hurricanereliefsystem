@@ -810,7 +810,7 @@ public class SheltersController {
     @FXML
     private void goToAccount() {
         try {
-            App.setRoot("welcome");
+            App.setRoot("accountoverview");
         } catch (Exception e) {
             e.printStackTrace();
         }
