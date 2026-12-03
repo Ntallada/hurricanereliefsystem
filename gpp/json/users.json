@@ -12,8 +12,8 @@
         "firstName": "John",
         "password": "password123",
         "phoneNumber": "123-456-7890",
-        "age": 30,
-        "email": "john.doe@example.com"
+        "age": 30,john.doe@example.com
+        "email": ""
     },
     {
         "firstName": "Jane",
