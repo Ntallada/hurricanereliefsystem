@@ -79,7 +79,7 @@ public class SignUpController {
             return;
         }
         if (facade.login(email, password)) {
-            App.setRoot("welcome");
+            App.setRoot("accountoverview");
         } else {
             App.setRoot("login");
         }
