@@ -16,11 +16,11 @@
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="title" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" styleClass="icon-button" text="👤" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="👤" />
          </children>
       </HBox>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
@@ -38,7 +38,7 @@
                   </StackPane>
                   <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="title" text="Your request is submitted" textAlignment="CENTER" wrapText="true" />
                   <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="subtitle" text="We've received your details. A relief coordinator will review your request." textAlignment="CENTER" wrapText="true" />
-                  <VBox spacing="12.0" styleClass="card">
+                  <VBox spacing="12.0" styleClass="detail-card">
                      <children>
                         <Label fx:id="lbl_aid" styleClass="card-heading" text="Aid type" wrapText="true" />
                         <Label fx:id="lbl_who" styleClass="card-text" text="Name · people" wrapText="true" />
@@ -47,6 +47,13 @@
                         <Label fx:id="lbl_urgency" styleClass="card-text" text="Urgency" wrapText="true" />
                      </children>
                   </VBox>
+                     <VBox fx:id="box_eta" spacing="10.0" styleClass="detail-card">
+                     <children>
+                        <Label styleClass="card-heading" text="Volunteer ETA" />
+                        <StackPane fx:id="map_box" minHeight="150.0" prefHeight="150.0" style="-fx-background-color: #E6EEF5; -fx-background-radius: 12;" />
+                        <Label fx:id="lbl_eta" styleClass="card-text" text="Checking your volunteer..." wrapText="true" />
+                     </children>
+                     </VBox>
                   <VBox spacing="6.0" styleClass="info-card">
                      <children>
                         <Label styleClass="card-heading" text="What happens next?" />
@@ -62,25 +69,13 @@
       </ScrollPane>
       <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
          <children>
-            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goHome" styleClass="nav-button" text="Home">
-               <graphic>
-                  <Label text="🏠" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goHome" styleClass="nav-button" text="Home">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goBack" styleClass="nav-button-selected" text="Requests">
-               <graphic>
-                  <Label text="📄" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goBack" styleClass="nav-button-selected" text="Requests">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
-               <graphic>
-                  <Label text="🏘" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goShelters" text="Shelters">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Account">
-               <graphic>
-                  <Label text="👤" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goAccount" text="Account">
             </Button>
          </children>
       </HBox>

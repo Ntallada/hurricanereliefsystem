@@ -18,11 +18,11 @@
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="title" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" styleClass="icon-button" text="👤" />
+            <Button mnemonicParsing="false" styleClass="top-icon" text="👤" />
          </children>
       </HBox>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
@@ -102,25 +102,13 @@
       </ScrollPane>
       <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
          <children>
-            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#goHome" styleClass="nav-button" text="Home">
-               <graphic>
-                  <Label text="🏠" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goHome" styleClass="nav-button" text="Home">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#discard" styleClass="nav-button-selected" text="Requests">
-               <graphic>
-                  <Label text="📄" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#discard" styleClass="nav-button-selected" text="Requests">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
-               <graphic>
-                  <Label text="🏘" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goShelters" text="Shelters">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Account">
-               <graphic>
-                  <Label text="👤" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goAccount" text="Account">
             </Button>
          </children>
       </HBox>

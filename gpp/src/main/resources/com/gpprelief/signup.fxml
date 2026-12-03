@@ -11,13 +11,18 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
+<<<<<<< HEAD
 <VBox prefHeight="850.0" prefWidth="390.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
+=======
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="940.0" minWidth="430.0" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #202020;" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
+>>>>>>> 57cae52950261d1154ba37303dc7716dca3f45a4
    <children>
       <HBox alignment="CENTER" prefHeight="70.0" spacing="10.0">
          <padding>
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
+<<<<<<< HEAD
             <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="title" text="GPP Relief" />
@@ -31,6 +36,9 @@
                <padding>
                   <Insets bottom="20.0" left="24.0" right="24.0" top="16.0" />
                </padding>
+=======
+            <VBox alignment="TOP_CENTER" layoutX="15.0" layoutY="18.0" spacing="12.0" style="-fx-background-color: transparent;" styleClass="login-root" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+>>>>>>> 57cae52950261d1154ba37303dc7716dca3f45a4
                <children>
                   <Label styleClass="title" text="Create Your Account" wrapText="true" />
                   <Label styleClass="subtitle" text="Please fill out accordingly or press Volunteer" wrapText="true" />
@@ -53,8 +61,120 @@
                   <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Create Account" />
                   <HBox alignment="CENTER" spacing="4.0">
                      <children>
+<<<<<<< HEAD
                         <Label styleClass="small-text" text="Already have an account?" />
                         <Label styleClass="link" text="Log In" />
+=======
+                        <Label maxWidth="480.0" style="-fx-text-fill: #10294F;" styleClass="title" stylesheets="@styles.css" text="Create Your Account">
+                           <font>
+                              <Font name="System Bold" size="22.0" />
+                           </font>
+                        </Label>
+                        <Label maxWidth="480.0" style="-fx-text-fill: #58749B;" styleClass="subtitle" stylesheets="@styles.css" text="Please fill out accordingly or press Volunteer">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER" maxWidth="480.0" prefHeight="42.0" prefWidth="360.0" spacing="10.0" stylesheets="@styles.css">
+                     <children>
+                        <Button fx:id="btn_help" onAction="#selectHelp" maxWidth="480.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="155.0" style="-fx-background-color: #0860C7; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 13px; -fx-font-weight: bold;" stylesheets="@styles.css" text="Get Help" />
+                        <Button fx:id="btn_volunteer" onAction="#selectVolunteer" maxWidth="480.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="155.0" style="-fx-background-color: #E5ECF6; -fx-text-fill: #29476E; -fx-background-radius: 25; -fx-font-size: 13px;" styleClass="button-secondary" stylesheets="@styles.css" text="Volunteer" />
+                     </children>
+                  </HBox>
+                  <VBox alignment="CENTER_LEFT" maxWidth="480.0" prefHeight="280.0" prefWidth="360.0" spacing="8.0" stylesheets="@styles.css">
+                     <children>
+                        <VBox maxWidth="480.0" prefHeight="68.0" prefWidth="360.0" spacing="4.0" stylesheets="@styles.css">
+                           <children>
+                              <Label maxWidth="480.0" styleClass="field-label" stylesheets="@styles.css" text="Full Name" textFill="#10294f">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" maxWidth="480.0" prefHeight="42.0" prefWidth="360.0" spacing="10.0" style="-fx-background-color: #E8EFF8; -fx-background-radius: 20; -fx-border-color: #D5E1F1; -fx-border-radius: 20; -fx-padding: 0 12 0 12;" styleClass="input" stylesheets="@styles.css">
+                                 <children>
+                                    <Label maxWidth="480.0" stylesheets="@styles.css" text="👤" textFill="#58749b" />
+                                    <TextField fx:id="txt_fullname" maxWidth="480.0" prefHeight="35.0" prefWidth="300.0" promptText="Your full name" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12px;" stylesheets="@styles.css" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox maxWidth="480.0" prefHeight="68.0" prefWidth="360.0" spacing="4.0" stylesheets="@styles.css">
+                           <children>
+                              <Label maxWidth="480.0" styleClass="field-label" stylesheets="@styles.css" text="Email Address" textFill="#10294f">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" maxWidth="480.0" prefHeight="42.0" prefWidth="360.0" spacing="10.0" style="-fx-background-color: #E8EFF8; -fx-background-radius: 20; -fx-border-color: #D5E1F1; -fx-border-radius: 20; -fx-padding: 0 12 0 12;" styleClass="input" stylesheets="@styles.css">
+                                 <children>
+                                    <Label maxWidth="480.0" stylesheets="@styles.css" text="✉" textFill="#58749b" />
+                                    <TextField fx:id="txt_email" maxWidth="480.0" prefHeight="35.0" prefWidth="300.0" promptText="you@example.com" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12px;" stylesheets="@styles.css" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox maxWidth="480.0" prefHeight="68.0" prefWidth="360.0" spacing="4.0" stylesheets="@styles.css">
+                           <children>
+                              <Label maxWidth="480.0" styleClass="field-label" stylesheets="@styles.css" text="Phone Number" textFill="#10294f">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" maxWidth="480.0" prefHeight="42.0" prefWidth="360.0" spacing="10.0" style="-fx-background-color: #E8EFF8; -fx-background-radius: 20; -fx-border-color: #D5E1F1; -fx-border-radius: 20; -fx-padding: 0 12 0 12;" styleClass="input" stylesheets="@styles.css">
+                                 <children>
+                                    <Label maxWidth="480.0" stylesheets="@styles.css" text="📞" textFill="#58749b" />
+                                    <TextField fx:id="txt_phone" maxWidth="480.0" prefHeight="35.0" prefWidth="300.0" promptText="(803) xxx-xxxx" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12px;" stylesheets="@styles.css" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox maxWidth="480.0" prefHeight="68.0" prefWidth="360.0" spacing="4.0" stylesheets="@styles.css">
+                           <children>
+                              <Label maxWidth="480.0" styleClass="field-label" stylesheets="@styles.css" text="Password" textFill="#10294f">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" maxWidth="480.0" prefHeight="42.0" prefWidth="360.0" spacing="10.0" style="-fx-background-color: #E8EFF8; -fx-background-radius: 20; -fx-border-color: #D5E1F1; -fx-border-radius: 20; -fx-padding: 0 12 0 12;" styleClass="input" stylesheets="@styles.css">
+                                 <children>
+                                    <Label maxWidth="480.0" stylesheets="@styles.css" text="🔒" textFill="#58749b" />
+                                    <PasswordField fx:id="txt_password" maxWidth="480.0" prefHeight="35.0" prefWidth="300.0" promptText="********" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 12px;" stylesheets="@styles.css" />
+                                 </children>
+                              </HBox>
+                              <Label maxWidth="480.0" styleClass="small-text" stylesheets="@styles.css" text="Use at least 8 characters" textFill="#58749b">
+                                 <font>
+                                    <Font size="9.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <CheckBox fx:id="chk_terms" maxWidth="480.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="360.0" stylesheets="@styles.css" text="I agree to the Terms &amp; Privacy Policy" textFill="#29476e">
+                     <font>
+                        <Font size="10.0" />
+                     </font>
+                  </CheckBox>
+                  <Button onAction="#createAccount" maxWidth="480.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="360.0" style="-fx-background-color: linear-gradient(to bottom, #0875E8, #164CB5);; -fx-text-fill: white;; -fx-background-radius: 25; -fx-font-weight: bold; -fx-font-size: 14px;" stylesheets="@styles.css" text="Create Account">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Button>
+                  <HBox alignment="CENTER" maxWidth="480.0" prefHeight="10300.0" prefWidth="360.0" spacing="4.0" stylesheets="@styles.css">
+                     <children>
+                        <Label maxWidth="480.0" styleClass="small-text" stylesheets="@styles.css" text="Already have an account?" textFill="#58749b">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <Label maxWidth="480.0" onMouseClicked="#goToLogin" style="-fx-cursor: hand;" styleClass="link" stylesheets="@styles.css" text="Log In" textFill="#0860c7">
+                           <font>
+                              <Font name="System Bold" size="11.0" />
+                           </font>
+                        </Label>
+>>>>>>> 57cae52950261d1154ba37303dc7716dca3f45a4
                      </children>
                   </HBox>
                </children>

@@ -150,10 +150,9 @@
 
       <Region VBox.vgrow="ALWAYS" />
 
-      <VBox alignment="CENTER" styleClass="footer">
+      <VBox alignment="CENTER" minHeight="45.0" styleClass="footer">
          <children>
-            <Region styleClass="waves" />
-            <Hyperlink styleClass="back-link" onAction="#backToAccount" text="← Back to account" />
+            <Hyperlink onAction="#backToAccount" text="← Back to account" />
          </children>
       </VBox>
 

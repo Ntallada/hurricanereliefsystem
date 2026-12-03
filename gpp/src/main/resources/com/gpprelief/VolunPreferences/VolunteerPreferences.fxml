@@ -132,7 +132,7 @@
          </children>
       </VBox>
       <Region VBox.vgrow="ALWAYS" />
-      <VBox alignment="CENTER" styleClass="footer">
+      <VBox alignment="CENTER" minHeight="45.0" styleClass="footer">
          <children>
             <Hyperlink onAction="#backToPhotoID" text="← Back to photo ID" />
          </children>

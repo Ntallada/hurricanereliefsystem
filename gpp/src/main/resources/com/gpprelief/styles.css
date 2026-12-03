@@ -40,6 +40,9 @@
     -fx-opacity: 0.5;
 }
 
+/* default text color for every label (kept above the specific label classes so they can override it) */
+.label { -fx-text-fill: #0B1F44; -fx-font-family: "Inter"; }
+
 .login-root { -fx-background-color: #F7FAFF; }
 .header { -fx-background-color: linear-gradient(to bottom right, #0B1F44, #075FC4); }
 .brand { -fx-text-fill: #FFFFFF; -fx-font-size: 30px; -fx-font-weight: bold; }
@@ -55,14 +58,10 @@
     -fx-padding: 10 12 10 12;
 }
 .link { -fx-text-fill: #075FC4; -fx-font-size: 12px; }
-<<<<<<< HEAD
 
-//default text color for every label
-.label { -fx-text-fill: #0B1F44; -fx-font-family: "Inter"; }
+/* extra button styles */
 
-//extra button styles
-
-//white button with border (Cancel, Back to my account)
+/* white button with border (Cancel, Back to my account) */
 .outline-button {
     -fx-background-color: #FFFFFF;
     -fx-text-fill: #075FC4;
@@ -74,11 +73,11 @@
 .outline-button:pressed { -fx-background-color: #DCE9FB; }
 .outline-button:focused { -fx-border-color: #65B7E8; }
 
-//light button (Volunteer on signup)
+/* light button (Volunteer on signup) */
 .button-secondary { -fx-background-color: #EAF0F8; -fx-text-fill: #0B1F44; -fx-effect: none; }
 .button-secondary:hover { -fx-background-color: #C5D6E9; }
 
-//white icons on a dark top bar (signup)
+/* white icons on a dark top bar (signup) */
 .icon-button {
     -fx-background-color: transparent;
     -fx-text-fill: #FFFFFF;
@@ -89,7 +88,7 @@
 .icon-button:hover { -fx-background-color: rgba(255, 255, 255, 0.15); }
 .icon-button:focused { -fx-border-color: transparent; }
 
-//dark icons on the light top bar (☰ and 👤)
+/* dark icons on the light top bar (menu and profile) */
 .top-icon {
     -fx-background-color: transparent;
     -fx-text-fill: #0B1F44;
@@ -102,7 +101,7 @@
 .top-icon:pressed { -fx-background-color: #DCE9FB; }
 .top-icon:focused { -fx-border-color: transparent; }
 
-//page layout
+/* page layout */
 
 .app-root { -fx-background-color: #F4F8FD; }
 
@@ -146,7 +145,7 @@
 }
 .menu-row:hover { -fx-background-color: #F0F6FF; }
 
-//bottom nav bar
+/* bottom nav bar */
 
 .bottom-nav {
     -fx-background-color: #FFFFFF;
@@ -166,7 +165,7 @@
 .nav-item-active .nav-icon { -fx-background-color: #DCE9FB; -fx-text-fill: #075FC4; }
 .nav-item-active .nav-text { -fx-text-fill: #075FC4; -fx-font-weight: bold; }
 
-//text
+/* text */
 
 .eyebrow { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #075FC4; }
 .page-title { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0B1F44; }
@@ -197,7 +196,7 @@
     -fx-padding: 0;
 }
 
-//text boxes inside the rounded .input box (signup) 
+/* text boxes inside the rounded .input box (signup) */
 .input .label { -fx-text-fill: #385A80; }
 .input .text-field,
 .input .password-field {
@@ -206,7 +205,7 @@
     -fx-padding: 0;
 }
 
-//white text boxes inside a form card (account screens)
+/* white text boxes inside a form card (account screens) */
 .form-card .text-field,
 .form-card .password-field {
     -fx-background-color: #FFFFFF;
@@ -221,25 +220,26 @@
 .form-card .text-field:focused,
 .form-card .password-field:focused { -fx-border-color: #075FC4; }
 
-//checkbox
+/* checkbox */
 .check-box { -fx-text-fill: #385A80; -fx-font-size: 12px; }
 .check-box:selected .box { -fx-background-color: #075FC4; }
-=======
+
 /* ---- Requests screen ---- */
 .banner { -fx-background-color: linear-gradient(to bottom right, #0F2557, #2B63B8); -fx-padding: 20 16 16 16; }
 .banner-title { -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; }
 .banner-col { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; }
 .icon-circle { -fx-background-color: #E8F2FC; -fx-background-radius: 60; }
-.nav-bar { -fx-background-color: white; -fx-border-color: #E1E9F4; -fx-border-width: 1 0 0 0; }
+.nav-bar { -fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1 0 0 0; -fx-padding: 6 10 6 10; }
 
-.icon-button, .nav-button, .nav-button-selected {
+.nav-button, .nav-button-selected {
     -fx-background-color: transparent; -fx-text-fill: #15335F; -fx-effect: none;
     -fx-border-color: transparent; -fx-padding: 6 12 6 12;
 }
-.nav-button { -fx-text-fill: #58749B; -fx-font-size: 11px; }
-.nav-button-selected { -fx-background-color: #E1ECFA; -fx-background-radius: 20; -fx-text-fill: #2B63B8; -fx-font-weight: bold; -fx-font-size: 11px; }
-.icon-button:hover, .nav-button:hover, .icon-button:pressed, .nav-button:pressed, .icon-button:focused, .nav-button:focused { -fx-background-color: transparent; -fx-border-color: transparent; }
-.nav-button-selected:hover, .nav-button-selected:pressed, .nav-button-selected:focused { -fx-background-color: #E1ECFA; -fx-border-color: transparent; }
+.nav-button { -fx-text-fill: #627D98; -fx-font-size: 11px; -fx-font-weight: normal; -fx-font-family: "System"; }
+.nav-button-selected { -fx-background-color: #EBF3FC; -fx-background-radius: 14; -fx-text-fill: #0B5ED7; -fx-font-weight: bold; -fx-font-size: 11px; -fx-font-family: "System"; }
+.nav-button:hover, .nav-button:pressed, .nav-button:focused { -fx-background-color: transparent; -fx-border-color: transparent; }
+.nav-button-selected:hover, .nav-button-selected:pressed, .nav-button-selected:focused { -fx-background-color: #EBF3FC; -fx-border-color: transparent; }
+
 /* ---- Request form ---- */
 .danger-button, .danger-button:pressed, .danger-button:focused { -fx-background-color: #B0373B; }
 .danger-button:hover { -fx-background-color: #C24549; }
@@ -248,16 +248,11 @@
 .text-area.input { -fx-padding: 4; }
 .text-area.input .content { -fx-background-color: transparent; }
 .text-area.input .scroll-pane { -fx-background-color: transparent; }
+
 /* ---- Request details ---- */
 .status-label { -fx-text-fill: #2B63B8; -fx-font-size: 12px; -fx-font-weight: bold; }
 .check-banner { -fx-background-color: #E3EDFC; -fx-background-radius: 16; }
-.card { -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 18; }
+.detail-card { -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 18; }
 .card-heading { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0B1F44; }
 .card-text { -fx-font-size: 13px; -fx-text-fill: #385A80; }
 .info-card { -fx-background-color: #E8F2FC; -fx-background-radius: 16; -fx-padding: 16; }
-.outline-button, .outline-button:focused, .outline-button:pressed {
-    -fx-background-color: white; -fx-text-fill: #2B63B8; -fx-effect: none;
-    -fx-border-color: #C5D6E9; -fx-border-width: 1; -fx-border-radius: 22; -fx-background-radius: 22;
-}
-.outline-button:hover { -fx-background-color: #F0F6FF; }
->>>>>>> 76ce52e2e3d5b7f4fa79c76c93f697d244ed8dfc

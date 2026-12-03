@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.web.WebView?>
 
 <BorderPane prefHeight="812.0" prefWidth="375.0" stylesheets="@shelters.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SheltersController">
 
@@ -38,6 +39,8 @@
          <children>
 
             <!-- Screen 1: Map -->
+            <WebView fx:id="webView" />
+
             <ScrollPane fx:id="mapOverviewPane" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
                <content>
                   <VBox spacing="14.0">
