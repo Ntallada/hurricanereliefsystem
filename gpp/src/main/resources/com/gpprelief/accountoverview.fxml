@@ -32,15 +32,15 @@
                   <VBox spacing="4.0">
                      <children>
                         <Label styleClass="back-link" text="YOUR ACCOUNT" />
-                        <Label styleClass="title" text="Hi, Alex Perez!" />
+                        <Label fx:id="greetingLabel" styleClass="title" text="Hi!" />
                         <Label styleClass="subtitle" text="Manage your account and the people you care for." wrapText="true" />
                      </children>
                   </VBox>
                   <VBox spacing="4.0" styleClass="card">
                      <children>
-                        <Label styleClass="profile-name" text="Alex Perez" />
-                        <Label styleClass="member-meta" text="alex@example.com" />
-                        <Label styleClass="count-link" text="Customer account · 4 people in household" wrapText="true" />
+                        <Label fx:id="nameLabel" styleClass="profile-name" text="Name" />
+                        <Label fx:id="emailLabel" styleClass="member-meta" text="email" />
+                        <Label fx:id="householdLabel" styleClass="count-link" text="Customer account" wrapText="true" />
                      </children>
                   </VBox>
                   <HBox alignment="CENTER_LEFT" onMouseClicked="#goPersonalDetails" spacing="8.0" styleClass="menu-row">

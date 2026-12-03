@@ -261,3 +261,7 @@
     -fx-border-color: #C5D6E9; -fx-border-width: 1; -fx-border-radius: 22; -fx-background-radius: 22;
 }
 .outline-button:hover { -fx-background-color: #F0F6FF; }
+
+/* white text and icons on the dark header */
+.header .brand { -fx-text-fill: #FFFFFF; }
+.header .icon-button { -fx-text-fill: #FFFFFF; -fx-font-size: 20px; }
