@@ -35,7 +35,7 @@ public class AccountOverviewController {
 
     @FXML
     private void goRequests() throws IOException {
-        App.setRoot("requests");
+        App.setRoot("request");
     }
 
     @FXML
