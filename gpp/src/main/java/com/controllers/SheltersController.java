@@ -3,6 +3,7 @@ package com.controllers;
 import com.gpprelief.App;
 import com.model.HurricaneReliefFacade;
 import com.model.Shelter;
+import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -21,11 +22,14 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.web.WebEngine;
+import javafx.scene.web.WebView;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
 import java.io.Reader;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -50,6 +54,7 @@ public class SheltersController {
     // Map & Overview Controls
     @FXML private Pane mapContainer;
     @FXML private Pane mapCanvas;
+    @FXML private WebView shelterMapWebView;
     @FXML private StackPane pin1;
     @FXML private StackPane pin2;
     @FXML private Label selectedMapPinLabel;
@@ -97,6 +102,8 @@ public class SheltersController {
     private double zoomLevel = 1.0;
     private double dragStartX;
     private double dragStartY;
+    private WebEngine mapEngine;
+    private boolean mapPageLoaded = false;
 
     private final List<ShelterItem> allShelters = new ArrayList<>();
     private final Set<String> activeServices = new LinkedHashSet<>();
@@ -142,8 +149,79 @@ public class SheltersController {
 
         clipMapToContainer();
         enableMapPanning();
+        initWebMap();
         wireSearchBars();
         refreshAllViews();
+    }
+
+    private void initWebMap() {
+        if (shelterMapWebView == null) return;
+
+        mapEngine = shelterMapWebView.getEngine();
+        URL mapUrl = App.class.getResource("map.html");
+        if (mapUrl == null) {
+            mapUrl = SheltersController.class.getResource("/com/gpprelief/map.html");
+        }
+
+        if (mapUrl != null) {
+            mapEngine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
+                if (newState == Worker.State.SUCCEEDED) {
+                    mapPageLoaded = true;
+                    syncMapWithShelters(false);
+                }
+            });
+            mapEngine.load(mapUrl.toExternalForm());
+        }
+    }
+
+    private String formatAddressString(String fullAddress) {
+        if (fullAddress == null || fullAddress.isBlank()) {
+            return "1 Vendue Range, Charleston, SC 29401";
+        }
+        return fullAddress.trim();
+    }
+
+    private void syncMapWithShelters(boolean showRouteToSelected) {
+        if (!mapPageLoaded || mapEngine == null) return;
+
+        List<ShelterItem> matches = getFilteredShelters();
+        String userAddr = formatAddressString(
+                filterLocationField != null && !filterLocationField.getText().isBlank()
+                        ? filterLocationField.getText()
+                        : "1 Vendue Range, Charleston, SC 29401"
+        );
+
+        StringBuilder jsArray = new StringBuilder("[");
+        for (int i = 0; i < matches.size(); i++) {
+            ShelterItem item = matches.get(i);
+            String addr = formatAddressString(item.address);
+            if (i > 0) jsArray.append(",");
+            jsArray.append("{")
+                    .append("\"id\":").append(item.id).append(",")
+                    .append("\"name\":\"").append(escapeJs(item.name)).append("\",")
+                    .append("\"address\":\"").append(escapeJs(addr)).append("\"")
+                    .append("}");
+        }
+        jsArray.append("]");
+
+        String selectedAddrStr = selectedShelter != null
+                ? escapeJs(formatAddressString(selectedShelter.address))
+                : "";
+
+        String script = "if (typeof window.setShelterMarkers === 'function') { "
+                + "window.setShelterMarkers('" + escapeJs(userAddr) + "', " + jsArray + ", " + showRouteToSelected + ", '" + selectedAddrStr + "'); "
+                + "}";
+
+        try {
+            mapEngine.executeScript(script);
+        } catch (Exception ignored) {
+            // Avoid breaking UI if map.js uses different JS entrypoints
+        }
+    }
+
+    private String escapeJs(String value) {
+        if (value == null) return "";
+        return value.replace("\\", "\\\\").replace("'", "\\'").replace("\"", "\\\"");
     }
 
     private void loadSheltersFromFacade() {
@@ -209,7 +287,7 @@ public class SheltersController {
                         features
                 ));
             }
-            
+
         } else {
             int index = 1;
             for (JSONObject obj : rawJsonList) {
@@ -389,6 +467,7 @@ public class SheltersController {
             inactivePin.setScaleX(1.0);
             inactivePin.setScaleY(1.0);
         }
+        syncMapWithShelters(false);
     }
 
     private void wireSearchBars() {
@@ -459,6 +538,7 @@ public class SheltersController {
         populateCardContainer(browseShelterList, matches, false, false);
         populateCardContainer(filteredShelterList, matches, false, true);
         rebuildActiveFilterChips();
+        syncMapWithShelters(false);
     }
 
     private void populateCardContainer(VBox container, List<ShelterItem> shelters, boolean compactOverview, boolean showMatchHighlight) {
@@ -630,6 +710,10 @@ public class SheltersController {
             } else {
                 selectShelterPin(selectedShelter, pin2, pin1);
             }
+            if (selectedMapPinLabel != null) {
+                selectedMapPinLabel.setText(selectedShelter.id + "  " + selectedShelter.name);
+            }
+            syncMapWithShelters(true);
             zoomLevel = 1.2;
             applyZoom();
         }
@@ -708,7 +792,7 @@ public class SheltersController {
     @FXML
     private void goToHome() {
         try {
-            App.setRoot("welcome");   // switch to the real home page when it exists
+            App.setRoot("welcome");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -726,7 +810,7 @@ public class SheltersController {
     @FXML
     private void goToAccount() {
         try {
-            App.setRoot("welcome");   // switch to the real account page when it exists
+            App.setRoot("welcome");
         } catch (Exception e) {
             e.printStackTrace();
         }
