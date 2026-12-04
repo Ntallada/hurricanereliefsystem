@@ -79,7 +79,7 @@ public class SignUpController {
             return;
         }
         if (facade.login(email, password)) {
-            App.setRoot("accountoverview");
+            App.setRoot("VOLUNTEER".equals(type) ? "VolunPhotoID/PhotoVerify" : "accountoverview");
         } else {
             App.setRoot("login");
         }

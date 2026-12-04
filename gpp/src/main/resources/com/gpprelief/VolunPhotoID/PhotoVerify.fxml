@@ -87,7 +87,7 @@
                   </HBox>
 
                   <Label fx:id="frontStatus" styleClass="subtitle" text="Front uploaded · JPG, 2.1 MB" />
-                  <Label styleClass="success-title" text="✓ Photo quality check passed" />
+                  <Label fx:id="qualityFront" styleClass="success-title" text="✓ Photo quality check passed" />
                   <Hyperlink onAction="#uploadFront" text="Replace photo" />
                </children>
             </VBox>
@@ -106,7 +106,7 @@
                   </HBox>
 
                   <Label fx:id="backStatus" styleClass="subtitle" text="Back uploaded · JPG, 1.8 MB" />
-                  <Label styleClass="success-title" text="✓ Photo quality check passed" />
+                  <Label fx:id="qualityBack" styleClass="success-title" text="✓ Photo quality check passed" />
                   <Hyperlink onAction="#uploadBack" text="Replace photo" />
                </children>
             </VBox>
@@ -125,7 +125,7 @@
                   </HBox>
 
                   <Label fx:id="selfieStatus" styleClass="subtitle" text="Selfie captured · face clearly visible" />
-                  <Label styleClass="success-title" text="✓ Photo quality check passed" />
+                  <Label fx:id="qualitySelfie" styleClass="success-title" text="✓ Photo quality check passed" />
                   <Hyperlink onAction="#uploadSelfie" text="Retake selfie" />
                </children>
             </VBox>
