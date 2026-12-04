@@ -10,6 +10,7 @@ import com.model.Victim;
 import com.model.Volunteer;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class AccountOverviewController {
@@ -18,10 +19,16 @@ public class AccountOverviewController {
     @FXML private Label nameLabel;
     @FXML private Label emailLabel;
     @FXML private Label householdLabel;
+    @FXML private Button volunteerProfileButton;
 
     @FXML
     private void initialize() {
         User current = HurricaneReliefFacade.getInstance().getCurrentUser();
+
+        boolean isVolunteer = current instanceof Volunteer;
+        volunteerProfileButton.setVisible(isVolunteer);
+        volunteerProfileButton.setManaged(isVolunteer);
+
         if (current == null) {
             greetingLabel.setText("Hi!");
             nameLabel.setText("Not logged in");
@@ -43,6 +50,11 @@ public class AccountOverviewController {
         } else {
             householdLabel.setText("Account");
         }
+    }
+
+    @FXML
+    private void goVolunteerProfile() throws IOException {
+        App.setRoot("VolunProfile/VolunteerProfile");
     }
 
     @FXML

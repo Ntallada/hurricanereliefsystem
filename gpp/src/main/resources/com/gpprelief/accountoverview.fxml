@@ -75,6 +75,7 @@
                      </children>
                   </HBox>
                   <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goRegisterFamilyMember" text="Register family member" />
+                  <Button fx:id="volunteerProfileButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goVolunteerProfile" styleClass="outline-button" text="Volunteer profile" />
                   <VBox spacing="4.0" styleClass="info-box">
                      <children>
                         <Label styleClass="info-title" text="Your family's privacy matters" />

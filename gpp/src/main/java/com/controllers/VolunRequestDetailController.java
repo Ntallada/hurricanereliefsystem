@@ -13,13 +13,26 @@ public class VolunRequestDetailController {
 
     @FXML
     public void backToRequests() throws IOException {
-        App.setRoot("VolunAvailableRequests/AvailableRequests");
+        App.setRoot("request");
     }
 
     @FXML
     public void openProfile() throws IOException {
         App.setRoot("VolunProfile/VolunteerProfile");
     }
-}
 
-/* Probably update this soon */
+    @FXML
+    private void goHome() throws IOException {
+        App.setRoot("welcome");
+    }
+
+    @FXML
+    private void goRequests() throws IOException {
+        App.setRoot("request");
+    }
+
+    @FXML
+    private void goShelters() throws IOException {
+        App.setRoot("shelters");
+    }
+}

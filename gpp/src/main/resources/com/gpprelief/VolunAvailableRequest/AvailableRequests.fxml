@@ -143,7 +143,7 @@
             <HBox alignment="CENTER" styleClass="navigation">
                <children>
 
-                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Home" HBox.hgrow="ALWAYS">
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goHome" text="Home" HBox.hgrow="ALWAYS">
                      <graphic>
                         <ImageView fitWidth="40.0" preserveRatio="true">
                            <image>
@@ -163,7 +163,7 @@
                      </graphic>
                   </Button>
 
-                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Shelters" HBox.hgrow="ALWAYS">
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goShelters" text="Shelters" HBox.hgrow="ALWAYS">
                      <graphic>
                         <ImageView fitWidth="40.0" preserveRatio="true">
                            <image>

@@ -25,6 +25,7 @@
       </HBox>
       <VBox spacing="10.0" styleClass="content">
          <children>
+            <Hyperlink onAction="#backToProfile" text="‹ My profile" />
             <Label styleClass="step" text="STEP 3 OF 3 · DETAILS" />
             <Label styleClass="title" text="How can you help?" />
             <Label styleClass="subtitle" text="Match with requests that fit you." />
@@ -134,7 +135,7 @@
       <Region VBox.vgrow="ALWAYS" />
       <VBox alignment="CENTER" minHeight="45.0" styleClass="footer">
          <children>
-            <Hyperlink onAction="#backToPhotoID" text="← Back to photo ID" />
+            <Hyperlink onAction="#backToProfile" text="← Back to my profile" />
          </children>
       </VBox>
    </children>

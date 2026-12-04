@@ -201,7 +201,7 @@ public class RequestDetailsController {
             return;
         }
         if (HurricaneReliefFacade.getInstance().acceptRequest(r)) {
-            App.setRoot("requestdetails");   // reload so the new status shows
+            App.setRoot("VolunOnTheWay/OnTheWay");
         } else {
             Alert error = new Alert(Alert.AlertType.ERROR,
                 "This request could not be accepted. It may already be assigned.");
