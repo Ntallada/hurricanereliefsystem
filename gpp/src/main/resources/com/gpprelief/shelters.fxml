@@ -24,11 +24,9 @@
             <Insets left="20.0" right="20.0" top="8.0" />
          </padding>
          <children>
-            <Button fx:id="menuButton" mnemonicParsing="false" onAction="#showBrowseListView" styleClass="nav-btn" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="app-title" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="headerRightButton" mnemonicParsing="false" onAction="#goToAccount" styleClass="nav-btn" text="👤" />
          </children>
       </HBox>
    </top>

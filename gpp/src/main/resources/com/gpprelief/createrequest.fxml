@@ -18,11 +18,9 @@
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" styleClass="top-icon" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="title" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" styleClass="top-icon" text="👤" />
          </children>
       </HBox>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">

@@ -18,13 +18,11 @@
                <children>
                   <HBox alignment="CENTER" prefHeight="55.0" prefWidth="360.0" spacing="10.0" styleClass="header" stylesheets="@styles.css">
                      <children>
-                        <Button mnemonicParsing="false" style="-fx-text-fill: #15335F; -fx-font-size: 18px; -fx-background-color: transparent;" text="☰" />
                         <Label style="-fx-text-fill: #15335F; -fx-font-size: 17px; -fx-font-weight: bold;" styleClass="brand" text="GPP Relief">
                            <font>
                               <Font name="System Bold" size="17.0" />
                            </font>
                         </Label>
-                        <Button mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #15335F; -fx-font-size: 18px;" text="👤" />
                      </children>
                   </HBox>
                   <VBox alignment="CENTER_LEFT" maxWidth="480.0" prefHeight="65.0" prefWidth="360.0" spacing="5.0" styleClass="card" stylesheets="@styles.css">

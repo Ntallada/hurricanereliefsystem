@@ -10,18 +10,16 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="850.0" prefWidth="390.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="850.0" prefWidth="390.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.AccountScreenController">
    <children>
       <HBox alignment="CENTER" prefHeight="80.0" spacing="8.0" styleClass="header">
          <padding>
             <Insets left="16.0" right="16.0" />
          </padding>
          <children>
-            <Button mnemonicParsing="false" styleClass="icon-button" text="☰" />
             <Region HBox.hgrow="ALWAYS" />
             <Label styleClass="brand" text="GPP Relief" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" styleClass="icon-button" text="👤" />
          </children>
       </HBox>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll" VBox.vgrow="ALWAYS">
@@ -31,7 +29,7 @@
                   <Insets bottom="24.0" left="20.0" right="20.0" top="20.0" />
                </padding>
                <children>
-                  <Hyperlink styleClass="back-link" text="‹ My account" />
+                  <Hyperlink styleClass="back-link" onAction="#goAccount" text="‹ My account" />
                   <VBox spacing="4.0">
                      <children>
                         <Label styleClass="back-link" text="ACCOUNT DETAILS" />
@@ -68,33 +66,21 @@
                         <Label styleClass="small-text" text="Please use a phone number you can access while receiving assistance." wrapText="true" />
                      </children>
                   </VBox>
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Save personal details" />
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="outline-button" text="Cancel" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#savePersonalDetails" text="Save personal details" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="outline-button" onAction="#goAccount" text="Cancel" />
                </children>
             </VBox>
          </content>
       </ScrollPane>
       <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
          <children>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Home">
-               <graphic>
-                  <Label text="🏠" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goHome" text="Home">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Requests">
-               <graphic>
-                  <Label text="📄" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goRequests" text="Requests">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button" text="Shelters">
-               <graphic>
-                  <Label text="🏘" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goShelters" text="Shelters">
             </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" styleClass="nav-button-selected" text="Account">
-               <graphic>
-                  <Label text="👤" />
-               </graphic>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button-selected" onAction="#goAccount" text="Account">
             </Button>
          </children>
       </HBox>
