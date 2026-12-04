@@ -1,13 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="390.0" spacing="16.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
+<VBox prefHeight="820.0" prefWidth="390.0" styleClass="app-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.WelcomeController">
    <children>
-      <Label fx:id="lbl_welcome" styleClass="title" text="Welcome" />
-      <Button mnemonicParsing="false" onAction="#logout" text="Log Out" />
+      <VBox spacing="4.0" styleClass="banner">
+         <children>
+            <Label styleClass="banner-col" text="GPP RELIEF" />
+            <Label fx:id="lbl_welcome" styleClass="banner-title" text="Welcome" />
+            <Label fx:id="roleLabel" styleClass="banner-col" text="" />
+         </children>
+         <padding>
+            <Insets bottom="22.0" left="18.0" right="18.0" top="28.0" />
+         </padding>
+      </VBox>
+      <VBox spacing="14.0" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets bottom="14.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <VBox spacing="6.0" styleClass="card">
+               <children>
+                  <Label styleClass="eyebrow" text="RIGHT NOW" />
+                  <Label fx:id="summaryTitle" styleClass="card-heading" text="" wrapText="true" />
+                  <Label fx:id="summaryText" styleClass="card-text" text="" wrapText="true" />
+                  <Button fx:id="primaryButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#primaryAction" text="Continue">
+                     <VBox.margin>
+                        <Insets top="8.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
+            <VBox spacing="6.0" styleClass="card">
+               <children>
+                  <Label styleClass="eyebrow" text="SHELTERS" />
+                  <Label styleClass="card-heading" text="Find a safe place" />
+                  <Label styleClass="card-text" text="See open shelters, how much room they have and what they offer." wrapText="true" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goShelters" styleClass="button, button-secondary" text="View shelters">
+                     <VBox.margin>
+                        <Insets top="8.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
+            <VBox spacing="4.0" styleClass="info-card">
+               <children>
+                  <Label styleClass="info-title" text="In an emergency, call 911 first" />
+                  <Label styleClass="info-text" text="This app connects you with volunteers and shelters. It does not replace emergency services." wrapText="true" />
+               </children>
+            </VBox>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#logout" styleClass="button, button-secondary" text="Log out" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
+         <children>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button-selected" text="Home" />
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goRequests" styleClass="nav-button" text="Requests" />
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goShelters" styleClass="nav-button" text="Shelters" />
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goAccount" styleClass="nav-button" text="Account" />
+         </children>
+      </HBox>
    </children>
 </VBox>
