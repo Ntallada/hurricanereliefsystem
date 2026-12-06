@@ -12,54 +12,33 @@
 
 <VBox prefHeight="920.0" prefWidth="310.0" styleClass="page" stylesheets="@OnTheWay.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.OnTheWayController">
    <children>
-      <HBox alignment="CENTER" spacing="10.0" styleClass="header">
+      <VBox spacing="4.0" style="-fx-background-color: linear-gradient(to bottom right, #0F2557, #2B63B8); -fx-padding: 20 18 16 18;">
          <children>
-            <ImageView fitWidth="20.0" preserveRatio="true">
-               <image>
-                  <Image url="@menu.png" />
-               </image>
-            </ImageView>
-
-            <Region HBox.hgrow="ALWAYS" />
-
-            <ImageView fitWidth="30.0" preserveRatio="true">
-               <image>
-                  <Image url="@logo.png" />
-               </image>
-            </ImageView>
-
-            <Label styleClass="brand" text="GPP Relief" />
-
-            <Region HBox.hgrow="ALWAYS" />
-
-            <ImageView fitWidth="20.0" preserveRatio="true">
-               <image>
-                  <Image url="@account.png" />
-               </image>
-            </ImageView>
+            <Label style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;" text="GPP RELIEF" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="On the way" />
          </children>
-      </HBox>
+      </VBox>
 
       <VBox spacing="12.0" styleClass="content">
          <children>
-            <Label styleClass="step" text="ACTIVE REQUEST · #1048" />
+            <Label fx:id="stepLabel" styleClass="step" text="ACTIVE REQUEST · #1048" />
 
             <Label styleClass="title" text="On the way" />
 
-            <Label styleClass="subtitle" text="Groceries for Maya · Delivering, step 2 of 3" />
+            <Label fx:id="subtitleLabel" styleClass="subtitle" text="Groceries for Maya · Delivering, step 2 of 3" />
 
             <VBox spacing="8.0" styleClass="card">
                <children>
                   <HBox alignment="CENTER_LEFT">
                      <children>
-                        <Label styleClass="time" text="8 min" />
+                        <Label fx:id="minutesLabel" styleClass="time" text="8 min" />
 
                         <Region HBox.hgrow="ALWAYS" />
 
                         <VBox spacing="4.0">
                            <children>
-                              <Label styleClass="field-label" text="ETA 10:42 AM" />
-                              <Label styleClass="subtitle" text="2.4 mi remaining" />
+                              <Label fx:id="etaLabel" styleClass="field-label" text="ETA 10:42 AM" />
+                              <Label fx:id="remainingLabel" styleClass="subtitle" text="2.4 mi remaining" />
                            </children>
                         </VBox>
                      </children>
@@ -77,7 +56,7 @@
                      </children>
                   </HBox>
 
-                  <Label styleClass="helper-text" text="Estimate updated 10:34 AM" />
+                  <Label fx:id="updatedLabel" styleClass="helper-text" text="Estimate updated 10:34 AM" />
                </children>
             </VBox>
 
@@ -89,9 +68,9 @@
 
             <VBox spacing="6.0" styleClass="info-box">
                <children>
-                  <Label styleClass="blue-text" text="↱ In 0.3 mi, turn right onto Oak St" />
+                  <Label fx:id="turnLabel" styleClass="blue-text" text="↱ In 0.3 mi, turn right onto Oak St" />
 
-                  <Label styleClass="subtitle" text="Continue for 1.2 mi to your destination." wrapText="true" />
+                  <Label fx:id="turnDetailLabel" styleClass="subtitle" text="Continue for 1.2 mi to your destination." wrapText="true" />
                </children>
             </VBox>
 
@@ -100,19 +79,19 @@
             <VBox spacing="8.0" styleClass="card">
                <children>
 
-                  <Label styleClass="card-title" text="Drop-off · Maya R." />
+                  <Label fx:id="dropoffLabel" styleClass="card-title" text="Drop-off · Maya R." />
 
                   <VBox spacing="3.0">
                      <children>
-                        <Label styleClass="subtitle" text="214 Oak Street, Columbia, SC 29201" wrapText="true" />
+                        <Label fx:id="addressLabel" styleClass="subtitle" text="214 Oak Street, Columbia, SC 29201" wrapText="true" />
 
-                        <Label styleClass="subtitle" text="Front door · Please ring the doorbell." wrapText="true" />
+                        <Label fx:id="noteLabel" styleClass="subtitle" text="Front door · Please ring the doorbell." wrapText="true" />
                      </children>
                   </VBox>
 
                   <HBox spacing="8.0">
                      <children>
-                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#callMaya" styleClass="secondary-button" text="Call Maya" HBox.hgrow="ALWAYS" />
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" fx:id="callButton" onAction="#callMaya" styleClass="secondary-button" text="Call Maya" HBox.hgrow="ALWAYS" />
 
                         <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#messageMaya" styleClass="secondary-button" text="Message" HBox.hgrow="ALWAYS" />
                      </children>
@@ -137,7 +116,7 @@
             <HBox alignment="CENTER" styleClass="navigation">
                <children>
 
-                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Home" HBox.hgrow="ALWAYS">
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goHome" text="Home" HBox.hgrow="ALWAYS">
                      <graphic>
                         <ImageView fitWidth="40.0" preserveRatio="true">
                            <image>
@@ -157,7 +136,7 @@
                      </graphic>
                   </Button>
 
-                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Shelters" HBox.hgrow="ALWAYS">
+                  <Button contentDisplay="TOP" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goShelters" text="Shelters" HBox.hgrow="ALWAYS">
                      <graphic>
                         <ImageView fitWidth="40.0" preserveRatio="true">
                            <image>

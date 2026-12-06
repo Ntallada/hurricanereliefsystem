@@ -114,4 +114,19 @@ public class AvailableRequestsController {
     public void openProfile() throws IOException {
         App.setRoot("VolunProfile/VolunteerProfile");
     }
+
+    @FXML
+    private void goHome() throws IOException {
+        App.setRoot("welcome");
+    }
+
+    @FXML
+    private void goRequests() throws IOException {
+        App.setRoot("request");
+    }
+
+    @FXML
+    private void goShelters() throws IOException {
+        App.setRoot("shelters");
+    }
 }

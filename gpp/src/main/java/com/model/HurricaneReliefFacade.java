@@ -127,5 +127,46 @@ public class HurricaneReliefFacade {
         }
         return true;
     }
-}
+    
+    // a volunteer picks up an open request that nobody has taken yet
+    public boolean acceptRequest(ReliefRequest request) {
+        if (!(currentUser instanceof Volunteer) || request == null) {
+            return false;
+        }
+        String previousStatus = request.getStatus();
+        if ("COMPLETED".equalsIgnoreCase(previousStatus) || "CANCELLED".equalsIgnoreCase(previousStatus)) {
+            return false;
+        }
+        if (request.getVolunteerId() != null) {
+            return false;   // somebody already has it
+        }
+        request.assignVolunteer(currentUser.getId());
+        request.updateStatus(request.getUrgencyLevel(), "ASSIGNED");
+        if (!DataWriter.saveRequests(requests.getRequests())) {
+            request.assignVolunteer(null);
+            request.updateStatus(request.getUrgencyLevel(), previousStatus);
+            return false;
+        }
+        return true;
+    }
 
+    // the assigned volunteer marks their own request as completed
+    public boolean finishRequest(ReliefRequest request) {
+        if (!(currentUser instanceof Volunteer) || request == null) {
+            return false;
+        }
+        if (request.getVolunteerId() == null || !request.getVolunteerId().equals(currentUser.getId())) {
+            return false;   // only the volunteer who accepted it can finish it
+        }
+        String previousStatus = request.getStatus();
+        if ("COMPLETED".equalsIgnoreCase(previousStatus) || "CANCELLED".equalsIgnoreCase(previousStatus)) {
+            return false;
+        }
+        request.updateStatus(request.getUrgencyLevel(), "COMPLETED");
+        if (!DataWriter.saveRequests(requests.getRequests())) {
+            request.updateStatus(request.getUrgencyLevel(), previousStatus);
+            return false;
+        }
+        return true;
+    }
+}

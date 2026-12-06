@@ -6,110 +6,79 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-   <top>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="8.0" styleClass="header" BorderPane.alignment="CENTER">
-         <padding>
-            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
-         </padding>
+<VBox prefHeight="850.0" prefWidth="390.0" styleClass="login-root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.AccountScreenController">
+   <children>
+      <VBox spacing="4.0" style="-fx-background-color: linear-gradient(to bottom right, #0F2557, #2B63B8); -fx-padding: 20 18 16 18;">
          <children>
-            <Button mnemonicParsing="false" style="-fx-background-color: transparent;; -fx-text-fill: white;; -fx-font-size: 20px;; -fx-effect: null;; -fx-padding: 4 10 4 10;;" text="☰" />
-            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Label styleClass="brand" text="GPP Relief" />
-            <Region layoutX="78.0" layoutY="20.0" prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Button layoutX="30.0" layoutY="41.0" mnemonicParsing="false" style="-fx-background-color: transparent;; -fx-text-fill: white;; -fx-font-size: 20px;; -fx-effect: null;; -fx-padding: 4 10 4 10;;" text="👤" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;" text="GPP RELIEF" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="Personal details" />
          </children>
-      </HBox>
-   </top>
-   <center>
-      <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F7FAFF;" BorderPane.alignment="CENTER">
+      </VBox>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll" VBox.vgrow="ALWAYS">
          <content>
-            <VBox alignment="TOP_CENTER">
+            <VBox spacing="14.0">
                <padding>
-                  <Insets bottom="30.0" left="20.0" right="20.0" top="24.0" />
+                  <Insets bottom="24.0" left="20.0" right="20.0" top="20.0" />
                </padding>
                <children>
-                  <VBox maxWidth="520.0" spacing="14.0">
+                  <Hyperlink styleClass="back-link" onAction="#goAccount" text="‹ My account" />
+                  <VBox spacing="4.0">
                      <children>
-                        <Hyperlink styleClass="back-link" text="‹ My account" />
-                        <VBox spacing="4.0">
-                           <children>
-                              <Label styleClass="back-link" text="ACCOUNT DETAILS" />
-                              <Label styleClass="info-title" text="Personal details" />
-                              <Label styleClass="subtitle" text="Keep your contact details up to date so relief teams can reach you." wrapText="true" />
-                           </children>
-                        </VBox>
-                        <VBox spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #C5D6E9; -fx-border-radius: 12; -fx-padding: 16;">
-                           <children>
-                              <VBox spacing="6.0">
-                                 <children>
-                                    <Label styleClass="field-label" text="Full name" />
-                                    <TextField fx:id="fullNameField" promptText="Alex Perez" styleClass="input" />
-                                 </children>
-                              </VBox>
-                              <VBox layoutX="27.0" layoutY="27.0" spacing="6.0">
-                                 <children>
-                                    <Label styleClass="field-label" text="Email address" />
-                                    <TextField fx:id="emailField" promptText="alex@example.com" styleClass="input" />
-                                 </children>
-                              </VBox>
-                              <VBox layoutX="27.0" layoutY="27.0" spacing="6.0">
-                                 <children>
-                                    <Label styleClass="field-label" text="Phone number" />
-                                    <TextField fx:id="phoneField" promptText="+1 (202) 555-0148" styleClass="input" />
-                                    <Label styleClass="small-text" text="Used for important updates about your requests." wrapText="true" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </VBox>
-                        <VBox spacing="4.0" styleClass="input">
-                           <children>
-                              <Label styleClass="field-label" text="A number we can reach" />
-                              <Label layoutX="23.0" layoutY="21.0" styleClass="small-text" text="Please use a phone number you can access while receiving assistance." wrapText="true" />
-                           </children>
-                        </VBox>
-                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Save personal details" />
-                        <Button layoutX="10.0" layoutY="617.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: #075FC4; -fx-border-color: #C5D6E9; -fx-effect: null;;" text="Cancel" />
+                        <Label styleClass="back-link" text="ACCOUNT DETAILS" />
+                        <Label styleClass="info-title" text="Personal details" />
+                        <Label styleClass="subtitle" text="Keep your contact details up to date so relief teams can reach you." wrapText="true" />
                      </children>
                   </VBox>
+                  <VBox spacing="12.0" styleClass="card">
+                     <children>
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label styleClass="field-label" text="Full name" />
+                              <TextField fx:id="fullNameField" promptText="Alex Perez" styleClass="input" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label styleClass="field-label" text="Email address" />
+                              <TextField fx:id="emailField" promptText="alex@example.com" styleClass="input" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label styleClass="field-label" text="Phone number" />
+                              <TextField fx:id="phoneField" promptText="+1 (202) 555-0148" styleClass="input" />
+                              <Label styleClass="small-text" text="Used for important updates about your requests." wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" styleClass="input">
+                     <children>
+                        <Label styleClass="field-label" text="A number we can reach" />
+                        <Label styleClass="small-text" text="Please use a phone number you can access while receiving assistance." wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#savePersonalDetails" text="Save personal details" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="outline-button" onAction="#goAccount" text="Cancel" />
                </children>
             </VBox>
          </content>
       </ScrollPane>
-   </center>
-   <bottom>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: white; -fx-padding: 8 0 8 0; -fx-border-color: #CD5D6E9 transparent transparent transparent;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="70.0" spacing="8.0" styleClass="nav-bar">
          <children>
-            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="small-text" text="🏠" />
-                  <Label styleClass="small-text" text="Home" />
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="10.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="small-text" text="📄" />
-                  <Label styleClass="small-text" text="Requests" />
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="980.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="small-text" text="🏠" />
-                  <Label styleClass="small-text" text="Shelters" />
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="980.0" layoutY="18.0" maxWidth="1.7976931348623157E308" spacing="2.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Label styleClass="back-link" text="👤" />
-                  <Label styleClass="back-link" text="Account" />
-               </children>
-            </VBox>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goHome" text="Home">
+            </Button>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goRequests" text="Requests">
+            </Button>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" onAction="#goShelters" text="Shelters">
+            </Button>
+            <Button HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button-selected" onAction="#goAccount" text="Account">
+            </Button>
          </children>
       </HBox>
-   </bottom>
-</BorderPane>
+   </children>
+</VBox>

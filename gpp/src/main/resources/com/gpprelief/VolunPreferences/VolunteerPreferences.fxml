@@ -18,13 +18,15 @@
       <ToggleGroup fx:id="vehicleGroup" />
    </fx:define>
    <children>
-      <HBox alignment="CENTER" styleClass="header">
+      <VBox spacing="4.0" style="-fx-background-color: linear-gradient(to bottom right, #0F2557, #2B63B8); -fx-padding: 20 18 16 18;">
          <children>
-            <Label styleClass="brand" text="GPP Relief" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;" text="GPP RELIEF" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="Volunteer preferences" />
          </children>
-      </HBox>
+      </VBox>
       <VBox spacing="10.0" styleClass="content">
          <children>
+            <Hyperlink onAction="#backToProfile" text="‹ My profile" />
             <Label styleClass="step" text="STEP 3 OF 3 · DETAILS" />
             <Label styleClass="title" text="How can you help?" />
             <Label styleClass="subtitle" text="Match with requests that fit you." />
@@ -134,7 +136,7 @@
       <Region VBox.vgrow="ALWAYS" />
       <VBox alignment="CENTER" minHeight="45.0" styleClass="footer">
          <children>
-            <Hyperlink onAction="#backToPhotoID" text="← Back to photo ID" />
+            <Hyperlink onAction="#backToProfile" text="← Back to my profile" />
          </children>
       </VBox>
    </children>

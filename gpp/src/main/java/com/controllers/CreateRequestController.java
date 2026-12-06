@@ -98,7 +98,7 @@ public class CreateRequestController {
 
     @FXML
     private void goHome() throws IOException {
-        App.setRoot("welcome");
+        App.setRoot("accountoverview");
     }
 
     private void showError(String message) {
@@ -113,6 +113,6 @@ public class CreateRequestController {
 
     @FXML
     private void goAccount() throws IOException {
-        App.setRoot("welcome");  
+        App.setRoot("accountoverview");  
     }
 }

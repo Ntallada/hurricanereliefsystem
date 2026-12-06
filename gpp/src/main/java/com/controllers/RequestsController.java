@@ -109,6 +109,6 @@ public class RequestsController {
 
     @FXML
     private void goAccount() throws IOException {
-        App.setRoot("welcome");  
+        App.setRoot("accountoverview");  
     }
 }

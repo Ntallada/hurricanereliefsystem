@@ -40,9 +40,6 @@
     -fx-opacity: 0.5;
 }
 
-/* default text color for every label (kept above the specific label classes so they can override it) */
-.label { -fx-text-fill: #0B1F44; -fx-font-family: "Inter"; }
-
 .login-root { -fx-background-color: #F7FAFF; }
 .header { -fx-background-color: linear-gradient(to bottom right, #0B1F44, #075FC4); }
 .brand { -fx-text-fill: #FFFFFF; -fx-font-size: 30px; -fx-font-weight: bold; }
@@ -59,7 +56,10 @@
 }
 .link { -fx-text-fill: #075FC4; -fx-font-size: 12px; }
 
-/* extra button styles */
+/* default text color for every label */
+.label { -fx-text-fill: #0B1F44; -fx-font-family: "Inter"; }
+
+/* ---- extra button styles ---- */
 
 /* white button with border (Cancel, Back to my account) */
 .outline-button {
@@ -88,7 +88,7 @@
 .icon-button:hover { -fx-background-color: rgba(255, 255, 255, 0.15); }
 .icon-button:focused { -fx-border-color: transparent; }
 
-/* dark icons on the light top bar (menu and profile) */
+/* dark icons on the light top bar (☰ and 👤) */
 .top-icon {
     -fx-background-color: transparent;
     -fx-text-fill: #0B1F44;
@@ -101,7 +101,7 @@
 .top-icon:pressed { -fx-background-color: #DCE9FB; }
 .top-icon:focused { -fx-border-color: transparent; }
 
-/* page layout */
+/* ---- page layout ---- */
 
 .app-root { -fx-background-color: #F4F8FD; }
 
@@ -145,7 +145,7 @@
 }
 .menu-row:hover { -fx-background-color: #F0F6FF; }
 
-/* bottom nav bar */
+/* ---- bottom nav bar ---- */
 
 .bottom-nav {
     -fx-background-color: #FFFFFF;
@@ -165,7 +165,7 @@
 .nav-item-active .nav-icon { -fx-background-color: #DCE9FB; -fx-text-fill: #075FC4; }
 .nav-item-active .nav-text { -fx-text-fill: #075FC4; -fx-font-weight: bold; }
 
-/* text */
+/* ---- text ---- */
 
 .eyebrow { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #075FC4; }
 .page-title { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0B1F44; }
@@ -229,16 +229,16 @@
 .banner-title { -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; }
 .banner-col { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; }
 .icon-circle { -fx-background-color: #E8F2FC; -fx-background-radius: 60; }
-.nav-bar { -fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1 0 0 0; -fx-padding: 6 10 6 10; }
+.nav-bar { -fx-background-color: white; -fx-border-color: #E1E9F4; -fx-border-width: 1 0 0 0; }
 
-.nav-button, .nav-button-selected {
+.icon-button, .nav-button, .nav-button-selected {
     -fx-background-color: transparent; -fx-text-fill: #15335F; -fx-effect: none;
     -fx-border-color: transparent; -fx-padding: 6 12 6 12;
 }
-.nav-button { -fx-text-fill: #627D98; -fx-font-size: 11px; -fx-font-weight: normal; -fx-font-family: "System"; }
-.nav-button-selected { -fx-background-color: #EBF3FC; -fx-background-radius: 14; -fx-text-fill: #0B5ED7; -fx-font-weight: bold; -fx-font-size: 11px; -fx-font-family: "System"; }
-.nav-button:hover, .nav-button:pressed, .nav-button:focused { -fx-background-color: transparent; -fx-border-color: transparent; }
-.nav-button-selected:hover, .nav-button-selected:pressed, .nav-button-selected:focused { -fx-background-color: #EBF3FC; -fx-border-color: transparent; }
+.nav-button { -fx-text-fill: #58749B; -fx-font-size: 11px; }
+.nav-button-selected { -fx-background-color: #E1ECFA; -fx-background-radius: 20; -fx-text-fill: #2B63B8; -fx-font-weight: bold; -fx-font-size: 11px; }
+.icon-button:hover, .nav-button:hover, .icon-button:pressed, .nav-button:pressed, .icon-button:focused, .nav-button:focused { -fx-background-color: transparent; -fx-border-color: transparent; }
+.nav-button-selected:hover, .nav-button-selected:pressed, .nav-button-selected:focused { -fx-background-color: #E1ECFA; -fx-border-color: transparent; }
 
 /* ---- Request form ---- */
 .danger-button, .danger-button:pressed, .danger-button:focused { -fx-background-color: #B0373B; }
@@ -252,7 +252,16 @@
 /* ---- Request details ---- */
 .status-label { -fx-text-fill: #2B63B8; -fx-font-size: 12px; -fx-font-weight: bold; }
 .check-banner { -fx-background-color: #E3EDFC; -fx-background-radius: 16; }
-.detail-card { -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 18; }
+.card { -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 18; }
 .card-heading { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0B1F44; }
 .card-text { -fx-font-size: 13px; -fx-text-fill: #385A80; }
 .info-card { -fx-background-color: #E8F2FC; -fx-background-radius: 16; -fx-padding: 16; }
+.outline-button, .outline-button:focused, .outline-button:pressed {
+    -fx-background-color: white; -fx-text-fill: #2B63B8; -fx-effect: none;
+    -fx-border-color: #C5D6E9; -fx-border-width: 1; -fx-border-radius: 22; -fx-background-radius: 22;
+}
+.outline-button:hover { -fx-background-color: #F0F6FF; }
+
+/* white text and icons on the dark header */
+.header .brand { -fx-text-fill: #FFFFFF; }
+.header .icon-button { -fx-text-fill: #FFFFFF; -fx-font-size: 20px; }

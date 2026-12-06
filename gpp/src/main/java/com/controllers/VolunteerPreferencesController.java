@@ -66,7 +66,7 @@ public class VolunteerPreferencesController {
     }
 
     @FXML
-    public void backToPhotoID() throws IOException {
-        App.setRoot("VolunPhotoID/PhotoVerify");
+    public void backToProfile() throws IOException {
+        App.setRoot("VolunProfile/VolunteerProfile");
     }
 }
