@@ -65,7 +65,7 @@
                               <Pane fx:id="mapContainer" prefHeight="190.0" styleClass="map-box">
                                  <children>
                                     <WebView fx:id="shelterMapWebView" prefHeight="190.0" prefWidth="335.0" />
-                                    <Pane fx:id="mapCanvas" prefHeight="190.0" prefWidth="335.0">
+                                    <Pane fx:id="mapCanvas" pickOnBounds="false" prefHeight="190.0" prefWidth="335.0" style="-fx-background-color: transparent;">
                                        <children>
                                           <Label layoutX="24.0" layoutY="24.0" styleClass="muted-text" text="Oak Park" />
                                           <StackPane fx:id="pin1" layoutX="115.0" layoutY="72.0" onMouseClicked="#handlePin1Click">

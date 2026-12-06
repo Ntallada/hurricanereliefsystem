@@ -122,9 +122,12 @@ public class SheltersController {
         public final String phone;
         public final String description;
         public final List<String> features;
+        public final double latitude;
+        public final double longitude;
 
         public ShelterItem(int id, String name, String category, double distanceMiles,
-                           String address, String phone, String description, List<String> features) {
+                           String address, String phone, String description, List<String> features,
+                           double latitude, double longitude) {
             this.id = id;
             this.name = name;
             this.category = category;
@@ -133,6 +136,8 @@ public class SheltersController {
             this.phone = phone;
             this.description = description;
             this.features = features;
+            this.latitude = latitude;
+            this.longitude = longitude;
         }
     }
 
@@ -156,6 +161,13 @@ public class SheltersController {
 
     private void initWebMap() {
         if (shelterMapWebView == null) return;
+
+        if (mapCanvas != null) {
+            mapCanvas.setPickOnBounds(false);
+            mapCanvas.setMouseTransparent(true);
+            mapCanvas.setStyle("-fx-background-color: transparent;");
+        }
+        shelterMapWebView.setStyle("-fx-background-color: transparent;");
 
         mapEngine = shelterMapWebView.getEngine();
         URL mapUrl = App.class.getResource("map.html");
@@ -185,37 +197,35 @@ public class SheltersController {
         if (!mapPageLoaded || mapEngine == null) return;
 
         List<ShelterItem> matches = getFilteredShelters();
-        String userAddr = formatAddressString(
-                filterLocationField != null && !filterLocationField.getText().isBlank()
-                        ? filterLocationField.getText()
-                        : "1 Vendue Range, Charleston, SC 29401"
-        );
-
         StringBuilder jsArray = new StringBuilder("[");
         for (int i = 0; i < matches.size(); i++) {
             ShelterItem item = matches.get(i);
-            String addr = formatAddressString(item.address);
             if (i > 0) jsArray.append(",");
             jsArray.append("{")
                     .append("\"id\":").append(item.id).append(",")
                     .append("\"name\":\"").append(escapeJs(item.name)).append("\",")
-                    .append("\"address\":\"").append(escapeJs(addr)).append("\"")
+                    .append("\"address\":\"").append(escapeJs(formatAddressString(item.address))).append("\",")
+                    .append("\"latitude\":").append(item.latitude).append(",")
+                    .append("\"longitude\":").append(item.longitude)
                     .append("}");
         }
         jsArray.append("]");
 
-        String selectedAddrStr = selectedShelter != null
-                ? escapeJs(formatAddressString(selectedShelter.address))
-                : "";
-
-        String script = "if (typeof window.setShelterMarkers === 'function') { "
-                + "window.setShelterMarkers('" + escapeJs(userAddr) + "', " + jsArray + ", " + showRouteToSelected + ", '" + selectedAddrStr + "'); "
+        String script = "if (typeof window.showLocations === 'function') { "
+                + "window.showLocations(" + jsArray + "); "
                 + "}";
 
         try {
             mapEngine.executeScript(script);
-        } catch (Exception ignored) {
-            // Avoid breaking UI if map.js uses different JS entrypoints
+            if (showRouteToSelected && selectedShelter != null) {
+                String routeScript = "if (typeof window.showRoute === 'function') { "
+                        + "window.showRoute([[32.7765, -79.9311], ["
+                        + selectedShelter.latitude + ", " + selectedShelter.longitude + "]]); "
+                        + "}";
+                mapEngine.executeScript(routeScript);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -276,6 +286,9 @@ public class SheltersController {
                         + (petFriendly ? " · Pet-friendly" : " · No pets")
                         + (hasMedical ? " · Medical staff on site" : "");
 
+                double lat = getDouble(extra, "latitude", 32.7765 + (index - 1) * 0.015);
+                double lng = getDouble(extra, "longitude", -79.9311 - (index - 1) * 0.015);
+
                 allShelters.add(new ShelterItem(
                         index++,
                         name,
@@ -284,10 +297,11 @@ public class SheltersController {
                         location,
                         phone,
                         description,
-                        features
+                        features,
+                        lat,
+                        lng
                 ));
             }
-
         } else {
             int index = 1;
             for (JSONObject obj : rawJsonList) {
@@ -317,6 +331,9 @@ public class SheltersController {
                         + (petFriendly ? " · Pet-friendly" : " · No pets")
                         + (hasMedical ? " · Medical staff on site" : "");
 
+                double lat = getDouble(obj, "latitude", 32.7765 + (index - 1) * 0.015);
+                double lng = getDouble(obj, "longitude", -79.9311 - (index - 1) * 0.015);
+
                 allShelters.add(new ShelterItem(
                         index++,
                         name,
@@ -325,7 +342,9 @@ public class SheltersController {
                         location,
                         phone,
                         description,
-                        features
+                        features,
+                        lat,
+                        lng
                 ));
             }
         }
